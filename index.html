@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="AI 工具免费额度与限时活动汇总 — 免费 API、免费额度包、新用户赠额，持续更新。suguobin.com" />
+    <link rel="icon" href="data:," />
+    <title>羊毛速递 · suguobin.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#fcfcfb;
+        --surface:#ffffff;
+        --ink:#1c1b1a;
+        --muted:#6f6d6a;
+        --line:#e8e6e1;
+        --accent:#bc3f2a;
+        --accent-soft:#f9ece8;
+        --green:#2e7d4f;
+        --green-soft:#e8f3ec;
+        --amber:#9a6a12;
+        --amber-soft:#faf1dc;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#131211;
+          --surface:#1c1b1a;
+          --ink:#eceae6;
+          --muted:#a3a09b;
+          --line:#2e2c2a;
+          --accent:#e05c40;
+          --accent-soft:#33201b;
+          --green:#5cb885;
+          --green-soft:#1d2b22;
+          --amber:#d9a94e;
+          --amber-soft:#2e2716;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Noto Sans SC", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        line-height:1.75;
+        -webkit-font-smoothing:antialiased;
+      }
+      a{color:inherit}
+      .wrap{max-width:760px;margin:0 auto;padding:0 24px 64px}
+
+      /* top bar */
+      .topbar{
+        display:flex;align-items:center;justify-content:space-between;
+        padding:20px 0 18px;border-bottom:1px solid var(--line);
+      }
+      .domain{font-weight:700;letter-spacing:.02em;font-size:15px;text-decoration:none}
+      .domain span{color:var(--accent)}
+      .updated{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+      /* hero */
+      .hero{padding:48px 0 4px}
+      h1{
+        font-family:"Noto Serif SC", serif;font-weight:900;
+        font-size:44px;line-height:1.15;margin:0 0 12px;letter-spacing:.02em;
+      }
+      h1 .accent{color:var(--accent)}
+      .lede{font-size:16px;color:var(--muted);margin:0;max-width:58ch}
+      .lede strong{color:var(--ink)}
+
+      /* summary strip */
+      .strip{
+        display:flex;flex-wrap:wrap;gap:1px;background:var(--line);
+        border:1px solid var(--line);margin-top:32px;
+      }
+      .strip div{background:var(--surface);padding:14px 18px;flex:1 1 140px}
+      .strip b{display:block;font-family:"Noto Serif SC",serif;font-size:24px;line-height:1.2}
+      .strip span{font-size:12.5px;color:var(--muted)}
+
+      /* sections */
+      section{margin-top:52px}
+      h2{
+        font-family:"Noto Serif SC", serif;font-size:20px;font-weight:700;
+        margin:0 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink);
+        display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+      }
+      h2 small{font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);font-weight:400;letter-spacing:.08em;text-align:right}
+      .section-note{font-size:14px;color:var(--muted);margin:12px 0 0}
+
+      /* deal list */
+      .deals{list-style:none;margin:10px 0 0;padding:0}
+      .deal{
+        display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);
+      }
+      .deal:last-child{border-bottom:none}
+      .deal-main{flex:1;min-width:0}
+      .deal-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+      .deal-head h3{margin:0;font-size:16.5px;font-weight:700}
+      .tag{
+        font-size:11.5px;font-weight:700;line-height:1;padding:4px 8px;border-radius:99px;white-space:nowrap;
+      }
+      .tag-free{background:var(--green-soft);color:var(--green)}
+      .tag-limit{background:var(--amber-soft);color:var(--amber)}
+      .tag-hot{background:var(--accent-soft);color:var(--accent)}
+      .deal p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.7}
+      .deal p b{color:var(--ink);font-weight:500}
+      .deal-side{flex-shrink:0;text-align:right;min-width:104px}
+      .deal-quota{
+        display:block;font-family:"Noto Serif SC",serif;font-weight:700;
+        font-size:19px;line-height:1.3;color:var(--accent);
+      }
+      .deal-due{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+
+      /* rules */
+      .rules{list-style:none;margin:16px 0 0;padding:0}
+      .rules li{
+        display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);
+        font-size:14.5px;
+      }
+      .rules li:last-child{border-bottom:none}
+      .rules .no{
+        font-family:"Noto Serif SC",serif;font-weight:700;color:var(--accent);
+        font-size:14px;flex-shrink:0;width:24px;padding-top:2px;
+      }
+      .rules p{margin:0;color:var(--muted)}
+      .rules p b{color:var(--ink);font-weight:500}
+
+      footer{
+        margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+        display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;
+        font-size:13px;color:var(--muted);
+      }
+
+      @media (max-width:560px){
+        h1{font-size:34px}
+        .hero{padding-top:36px}
+        .deal{flex-direction:column;gap:6px}
+        .deal-side{text-align:left;min-width:0;display:flex;gap:10px;align-items:baseline}
+        .deal-due{margin-top:0}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="domain" href="#">suguobin<span>.</span>com</a>
+        <span class="updated">最近核对：2026 年 12 月 7 日</span>
+      </header>
+
+      <div class="hero">
+        <h1>羊毛<span class="accent">速递</span></h1>
+        <p class="lede">
+          只收<strong>现在还能领、领完真能用</strong>的：AI 模型的免费 API 额度、新用户赠额、限时免费活动。每条都标注额度、门槛和到期时间，过期或下架的会撤下。先挂这一版，后面持续调整。
+        </p>
+      </div>
+
+      <div class="strip" aria-label="汇总">
+        <div><b>8 条</b><span>在挂的羊毛</span></div>
+        <div><b>5 条</b><span>免绑卡可领</span></div>
+        <div><b>1 条</b><span>本周内截止</span></div>
+      </div>
+
+      <section aria-labelledby="api-h">
+        <h2 id="api-h">免费 API 额度 <small>FREE API</small></h2>
+        <p class="section-note">调用大模型不用先掏钱的几家，免费档都经过实测能正常返回。</p>
+        <ul class="deals">
+          <li class="deal">
+            <div class="deal-main">
+              <div class="deal-head">
+                <h3>FreeModel 免费档</h3>
+                <span class="tag tag-free">免绑卡</span>
+              </div>
+              <p>第三方中转，OpenAI 兼容接口。免费档每月 <b>100 万 plan tokens</b>，6 个模型可选（GPT、Grok、Claude Haiku、GLM、DeepSeek 系都有），30 天一周期。高峰期个别模型会过载，换一个或稍后重试即可。</p>
+            </div>
+            <div class="deal-side">
+              <span class="deal-quota">100 万 / 月</span>
+              <span class="deal-due">周期重置：2027-01-04</span>
+            </div>
+          </li>
+          <li class="deal">
+            <div class="deal-main">
+              <div class="deal-head">
+                <h3>商汤 SenseNova · Token Plan</h3>
+                <span class="tag tag-free">公测免费</span>
+              </div>
+              <p>公测期 <b>¥0/月</b>。通用池滚动 5 小时 12 万 tokens、每周 120 万；Flash-Lite 另有专属池。同一把 Key 可调 7 个模型（含 GLM、Kimi、DeepSeek 系），国内站与国际站不可串区。</p>
+            </div>
+            <div class="deal-side">
+              <span class="deal-quota">120 万 / 周</span>
+              <span class="deal-due">公测期免费</span>
+            </div>
+          </li>
+          <li class="deal">
+            <div class="deal-main">
+              <div class="deal-head">
+                <h3>Z.AI 国际站免费模型</h3>
+                <span class="tag tag-free">常驻免费</span>
+              </div>
+              <p>常驻 <b>$0 档</b>，不用订阅：glm-4.7-flash、glm-4.5-flash 免费调用，glm-4.6v-flash 视觉模型也免费。免费档偶发限流（429），等几十秒重试基本能过，稳定性一般、胜在长期有。</p>
+            </div>
+            <div class="deal-side">
+              <span class="deal-quota">$0 常驻</span>
+              <span class="deal-due">3 个免费模型</span>
+            </div>
+          </li>
+          <li class="deal">
+            <div class="deal-main">
+              <div class="deal-head">
+                <h3>智谱 BigModel 额度包</h3>
+                <span class="tag tag-limit">有到期日</span>
+              </div>
+              <p>已领到手的包还没过期：<b>全模型通用约 200 万 tokens</b>（旗舰模型也能走这个包）＋联网搜索 100 次。注意 Flash 系资源包已于 12 月 3 日到期作废，别再按旧攻略找了。</p>
+            </div>
+            <div class="deal-side">
+              <span class="deal-quota">约 200 万</span>
+              <span class="deal-due">到期：2027-02-03</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="credit-h">
+        <h2 id="credit-h">赠额与免费工具 <small>CREDITS &amp; TOOLS</small></h2>
+        <ul class="deals">
+          <li class="deal">
+            <div class="deal-main">
+              <div class="deal-head">
+                <h3>Deepgram 新用户赠额</h3>
+                <span class="tag tag-free">免绑卡</span>
+              </div>
+              <p>语音转文字 / 文字转语音平台，注册即送 <b>$200 额度</b>，够把长音频转录和配音试个遍。额度有效期到 2027 年 11 月，别领了放着忘掉。</p>
+            </div>
+            <div class="deal-side">
+              <span class="deal-quota">$200</span>
+              <span class="deal-due">用完截止：2027-11-15</span>
+            </div>
+          </li>
+          <li class="deal">
+            <div class="deal-main">
+              <div class="deal-head">
+                <h3>Fish Audio · S3 Pro 免费版</h3>
+                <span class="tag tag-free">$0 调用</span>
+              </div>
+              <p>语音合成模型 s3-pro-free 与付费版<b>同一个模型</b>，调用价 $0。做配音、旁白直接用免费版即可；长句合成偶有截断，分段合成更稳。</p>
+            </div>
+            <div class="deal-side">
+              <span class="deal-quota">$0 / 次</span>
+              <span class="deal-due">与付费版同模型</span>
+            </div>
+          </li>
+          <li class="deal">
+            <div class="deal-main">
+              <div class="deal-head">
+                <h3>Exa 搜索 API 免费额</h3>
+                <span class="tag tag-limit">需绑卡验证</span>
+              </div>
+              <p>AI 搜索 API，每月 <b>$10 免费额度</b>：搜索约 $0.007/次、抓网页正文约 $0.001/页，轻量使用一个月基本花不完。需要先绑卡完成支付验证，<b>到额就停、别超额走卡</b>。</p>
+            </div>
+            <div class="deal-side">
+              <span class="deal-quota">$10 / 月</span>
+              <span class="deal-due">每月刷新</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="event-h">
+        <h2 id="event-h">限时活动 <small>LIMITED</small></h2>
+        <ul class="deals">
+          <li class="deal">
+            <div class="deal-main">
+              <div class="deal-head">
+                <h3>MLH 开源周 · X Premium 免费领</h3>
+                <span class="tag tag-hot">本周截止</span>
+              </div>
+              <p>Major League Hacking 12 月开源周活动，签到后可免费领 X Premium，兑换链接通过邮件发放。<b>兑换截止 12 月 11 日凌晨</b>，想领的别拖到最后一天。</p>
+            </div>
+            <div class="deal-side">
+              <span class="deal-quota">免费领</span>
+              <span class="deal-due">截止：2026-12-11 02:00</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="rules-h">
+        <h2 id="rules-h">薅之前先看 <small>NOTES</small></h2>
+        <ul class="rules">
+          <li>
+            <span class="no">一</span>
+            <p><b>先看有没有到期日。</b>免费包大多是限时包，过期直接作废；领到手先把截止日期记下来，快到期先用掉。</p>
+          </li>
+          <li>
+            <span class="no">二</span>
+            <p><b>绑卡的先问自己一句。</b>需要绑卡验证的，领之前确认好到额停用的规则，避免免费额花完自动走卡扣费。</p>
+          </li>
+          <li>
+            <span class="no">三</span>
+            <p><b>免费档的稳定性别期待太高。</b>限流、过载、模型下架都是常态；重要活儿留一个付费或大厂的备用通道。</p>
+          </li>
+          <li>
+            <span class="no">四</span>
+            <p><b>模型名以官方列表为准。</b>中转站和免费池的模型上下架很频繁，引用数字和名单前先拉一次最新列表核对。</p>
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        <span>© <span id="year">2026</span> suguobin.com</span>
+        <span>信息仅供参考，以各平台官方页面为准</span>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
