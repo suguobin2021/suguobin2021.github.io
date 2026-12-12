@@ -15,24 +15,31 @@ h1{font-size:28px;letter-spacing:.5px}
 h1 .dot{color:var(--accent)}
 .sub{opacity:.85;margin-top:6px;font-size:14px}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:13px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:13px;white-space:nowrap}
 .toolbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 18px;border-bottom:1px solid var(--line)}
 .toolbar .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.tabs{display:flex;gap:6px;flex:0 1 auto;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.search{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 308px;min-width:0}/* 308px≈搜索框最小宽+排序宽：三者放得下才同排，否则 chips 独占一行 */
+.tab{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap;min-height:40px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
 .tab.on{background:var(--deep);color:#fff;border-color:var(--deep)}
-#q{flex:1;min-width:160px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:#fff}
-#sort{border:1px solid var(--line);border-radius:999px;padding:8px 10px;font-size:14px;background:#fff}
+.tab.soon.on{background:#fef3c7;color:var(--amber);border-color:var(--amber)}
+.tab .n{font-size:12px;opacity:.7}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#q{flex:1;min-width:160px;min-height:40px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:#fff;text-overflow:ellipsis}
+#sort{flex:0 0 auto;min-height:40px;border:1px solid var(--line);border-radius:999px;padding:8px 10px;font-size:14px;background:#fff}
 main{padding:18px;max-width:960px;margin:0 auto}
 #count{color:var(--muted);font-size:13px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:23px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:23px}#q,#sort{font-size:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
 .card h2{font-size:16px;line-height:1.45}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
 .badge{font-size:12px;border-radius:999px;padding:2px 9px;background:#e7f4ec;color:var(--green)}
 .badge.soon{background:#fef3c7;color:var(--amber)}
 .badge.today{background:#ffedd5;color:var(--red)}
+.badge.exp{background:var(--red);color:#fff}
+.card.expired > :not(.badges),.card.expired .badge:not(.exp){opacity:.6}
 .kv{font-size:14px;color:#26332b}
 .kv b{color:var(--ink)}
 .kv .lbl{color:var(--muted)}
@@ -41,11 +48,11 @@ main{padding:18px;max-width:960px;margin:0 auto}
 .rec{font-size:13px;background:#f2f4ec;border-left:3px solid var(--accent);padding:6px 10px;border-radius:0 8px 8px 0;color:#33473a}
 .rec b{color:var(--green)}
 .go{margin-top:auto}
-.go a{display:inline-block;background:var(--deep);color:#fff;text-decoration:none;border-radius:999px;padding:7px 16px;font-size:14px}
+.go a{display:inline-flex;align-items:center;min-height:40px;background:var(--deep);color:#fff;text-decoration:none;border-radius:999px;padding:7px 16px;font-size:14px}
 .go a:hover{background:var(--green)}
 .nolink{font-size:13px;color:var(--muted)}
 footer{max-width:960px;margin:8px auto 30px;padding:0 18px;color:var(--muted);font-size:13px}
-footer a{color:var(--green)}
+footer a{color:var(--green);display:inline-block;line-height:20px;padding:10px 2px;margin:-10px -2px}
 .empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
 </style>
 </head>
@@ -53,27 +60,23 @@ footer a{color:var(--green)}
 <header><div class="wrap">
 <h1>免费额度雷达<span class="dot"> ●</span></h1>
 <p class="sub">官方核实的免费 AI 额度 / 算力 / VPS / eSIM —— 真免费、标门槛、算到期。数据人工核实，领取规则以官方页面为准。</p>
-<div class="stats">
-<span class="stat">共收录 64 条</span>
-<span class="stat">AI Token 35</span>
-<span class="stat">VPS 16</span>
-<span class="stat">eSIM 4</span>
-<span class="stat">其他 10</span>
-<span class="stat">更新于 2026-12-12</span>
-</div></div></header>
+<div class="stats" id="stats"><span class="stat">更新于 2026-12-12</span></div></div></header>
 <div class="toolbar"><div class="wrap">
-<div class="tabs" id="tabs">
-<button class="tab on" data-c="all">全部</button>
-<button class="tab" data-c="api">AI Token</button>
-<button class="tab" data-c="vps">VPS</button>
-<button class="tab" data-c="esim">eSIM</button>
-<button class="tab" data-c="other">其他</button>
+<div class="tabs" id="tabs" role="group" aria-label="筛选">
+<button class="tab on" data-c="all" aria-pressed="true">全部</button>
+<button class="tab" data-c="api" aria-pressed="false">AI Token</button>
+<button class="tab" data-c="vps" aria-pressed="false">VPS</button>
+<button class="tab" data-c="esim" aria-pressed="false">eSIM</button>
+<button class="tab" data-c="other" aria-pressed="false">其他</button>
+<button class="tab soon" data-soon="1" aria-pressed="false">7 天内到期</button>
 </div>
+<div class="search">
 <input id="q" type="search" placeholder="搜关键词，如 DeepSeek、VPS、免费 Token…" aria-label="搜索">
 <select id="sort" aria-label="排序">
 <option value="deadline">按截止时间排序</option>
 <option value="new">最新收录在前</option>
 </select>
+</div>
 </div></div>
 <main>
 <p id="count"></p>
@@ -90,57 +93,114 @@ const CATS = {api:'AI Token', vps:'VPS', esim:'eSIM', other:'其他'};
 const grid = document.getElementById('grid');
 const countEl = document.getElementById('count');
 const emptyEl = document.getElementById('empty');
-let curCat = 'all', curQ = '', curSort = 'deadline';
-function daysLeft(dl){
+const tabsEl = document.getElementById('tabs');
+const statsEl = document.getElementById('stats');
+const dateStat = statsEl.querySelector('.stat');
+const catN = c => DATA.filter(d => d.c === c).length;
+let curCat = 'all', curQ = '', curSort = 'deadline', curSoon = false;
+function dlTime(dl){
   if(!dl) return null;
-  const ms = new Date(dl).getTime() - Date.now();
-  return Math.floor(ms / 86400000);
+  const t = new Date(dl).getTime();
+  return isNaN(t) ? null : t;
+}
+// 剩余天数 = 到期日 − 今天，按访客本地日历日期相减（不看时刻）；无 dl 返回 null
+function daysLeft(dl){
+  const t = dlTime(dl);
+  if(t === null) return null;
+  const day = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.round((day(new Date(t)) - day(new Date())) / 86400000);
+}
+// 已过期 = 截止时刻已经过去
+function isExpired(d){
+  const t = dlTime(d.dl);
+  return t !== null && t < Date.now();
+}
+// 7 天内到期（含今天，不含已过期）
+function isSoon(d){
+  const n = daysLeft(d.dl);
+  return !isExpired(d) && n !== null && n <= 7;
+}
+// 头部统计按 DATA 实际条数生成；写死在 HTML 里的「更新于」那条保留
+function renderStats(soonN){
+  const pills = ['共收录 '+DATA.length+' 条'];
+  for(const c in CATS) pills.push(CATS[c]+' '+catN(c));
+  pills.push('7 天内到期 '+soonN+' 条');
+  statsEl.innerHTML = pills.map(s => '<span class="stat">'+s+'</span>').join('');
+  statsEl.appendChild(dateStat);
 }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function render(){
   const q = curQ.trim().toLowerCase();
-  let list = DATA.filter(d => (curCat==='all' || d.c===curCat) &&
+  const soonN = DATA.filter(isSoon).length;
+  let list = DATA.filter(d => (curCat==='all' || d.c===curCat) && (!curSoon || isSoon(d)) &&
     (!q || (d.t+' '+d.v+' '+d.q+' '+d.p).toLowerCase().includes(q)));
   list = list.slice().sort((a,b)=>{
+    // 已过期的在所有排序方式下都沉底
+    const ea = isExpired(a), eb = isExpired(b);
+    if(ea !== eb) return ea ? 1 : -1;
     if(curSort==='deadline'){
-      if(!a.dl && !b.dl) return 0;
-      if(!a.dl) return 1; if(!b.dl) return -1;
-      return new Date(a.dl) - new Date(b.dl);
+      const ta = dlTime(a.dl), tb = dlTime(b.dl);
+      if(ta === tb) return 0;
+      if(ta === null) return 1; if(tb === null) return -1;
+      return ta - tb;
     }
     return 0;
   });
-  countEl.textContent = '共 ' + list.length + ' 条' + (curCat!=='all' ? '（'+CATS[curCat]+'）' : '');
+  renderStats(soonN);
+  soonTabN.textContent = soonN;
+  const tags = [];
+  if(curCat!=='all') tags.push(CATS[curCat]);
+  if(curSoon) tags.push('7 天内到期');
+  countEl.textContent = '共 ' + list.length + ' 条' + (tags.length ? '（'+tags.join(' · ')+'）' : '');
   emptyEl.style.display = list.length ? 'none' : 'block';
   grid.innerHTML = list.map(d=>{
-    const dl = daysLeft(d.dl);
+    const dl = daysLeft(d.dl), exp = isExpired(d);
     let badge='', dlText='';
-    if(dl!==null){
-      if(dl<0){ badge='<span class="badge today">已过期</span>'; dlText='已过期'; }
-      else if(dl===0){ badge='<span class="badge today">今天到期</span>'; dlText='今天到期'; }
-      else if(dl<=7){ badge='<span class="badge soon">即将过期 · 剩 '+dl+' 天</span>'; dlText='剩 '+dl+' 天'; }
-      else { dlText='剩 '+dl+' 天'; }
+    if(exp){ badge='<span class="badge exp">已过期</span>'; dlText='已过期'; }
+    else if(dl!==null){
+      dlText = dl===0 ? '今天到期' : '剩 '+dl+' 天';
+      badge = '<span class="badge'+(dl===0?' today':dl<=7?' soon':'')+'">'+(dl<=7&&dl>0?'即将过期 · ':'')+dlText+'</span>';
     }
     const dlLine = d.d ? esc(d.d) + (dlText ? '（'+dlText+'）' : '') : (dlText || '无固定截止');
-    return '<article class="card">'
+    return '<article class="card'+(exp?' expired':'')+'">'
       + '<div class="badges"><span class="badge">'+CATS[d.c]+'</span>'+badge+'</div>'
       + '<h2>'+esc(d.t)+'</h2>'
       + (d.v?'<p class="kv"><b>'+esc(d.v)+'</b></p>':'')
       + (d.q && d.q!==d.v?'<p class="kv"><span class="lbl">额度：</span>'+esc(d.q)+'</p>':'')
       + (d.p?'<p class="kv"><span class="lbl">可用期：</span>'+esc(d.p)+'</p>':'')
-      + '<p class="deadline'+(dl!==null&&dl<=7?' hot':'')+'">截止：'+dlLine+'</p>'
+      + '<p class="deadline'+(!exp && dl!==null && dl<=7?' hot':'')+'">截止：'+dlLine+'</p>'
       + (d.r?'<p class="rec"><b>AI 推荐：</b>'+esc(d.r)+'</p>':'')
       + '<p class="go">'+(d.l?'<a href="'+esc(d.l)+'" target="_blank" rel="noopener">去官网领取 ↗</a>':'<span class="nolink">官网搜索名称即可领取</span>')+'</p>'
       + '</article>';
   }).join('');
 }
-document.getElementById('tabs').addEventListener('click', e=>{
+function syncTabs(){
+  tabsEl.querySelectorAll('.tab').forEach(t=>{
+    const on = t.dataset.soon !== undefined ? curSoon : t.dataset.c === curCat;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-pressed', on);
+  });
+}
+tabsEl.addEventListener('click', e=>{
   const b = e.target.closest('.tab'); if(!b) return;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
-  b.classList.add('on'); curCat = b.dataset.c; render();
+  if(b.dataset.soon !== undefined) curSoon = !curSoon;
+  else curCat = curCat === b.dataset.c ? 'all' : b.dataset.c;
+  syncTabs(); render();
 });
 document.getElementById('q').addEventListener('input', e=>{ curQ = e.target.value; render(); });
 document.getElementById('sort').addEventListener('change', e=>{ curSort = e.target.value; render(); });
+// chip 上的条数：分类按 DATA 实际条数算；「7 天内到期」随日期变，由 render 刷新
+let soonTabN;
+tabsEl.querySelectorAll('.tab').forEach(t=>{
+  t.insertAdjacentHTML('beforeend', '<span class="n"></span>');
+  if(t.dataset.soon !== undefined) soonTabN = t.lastElementChild;
+  else t.lastElementChild.textContent = t.dataset.c==='all' ? DATA.length : catN(t.dataset.c);
+});
 render();
+// 定时刷新：页面停留期间跨过本地午夜/截止时刻后，倒计时徽标、「7 天内到期」计数与过期沉底自动更新。
+// render() 按现有状态（curCat/curQ/curSort/curSoon）重绘，不重置筛选/搜索/排序，也不碰搜索输入框与滚动位置。
+setInterval(render, 60000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) render(); });
 </script>
 </body>
 </html>
