@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f9f9f4"><meta name="description" content="Bin 的数字花园，收集 AI 免费资源、GitHub Skills 和实用工具，分享原创游戏与个人项目。">
+<meta name="theme-color" content="#f9f9f4"><meta name="description" content="BinHub 个人百宝箱，收集 AI 免费资源、GitHub Skills 和实用工具，分享原创游戏与个人项目。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Bin 的数字花园 · suguobin.com</title>
+<title>BinHub · 好用的、免费的、有趣的，都在这里</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f8f9f4;color:#193e3d;font:16px/1.65 system-ui,"PingFang SC",sans-serif}
@@ -41,8 +41,34 @@ textarea{min-height:150px}#play{min-height:165px;font-size:20px;touch-action:man
 @media(max-width:600px){.birds{transform:translate(0,48px)}nav a:first-child{display:none}.art{width:160%;left:-30%}.hero{height:277px}.intro{padding-top:22px}.eyebrow{font-size:10px}.card{border-radius:16px;padding:15px}nav{font-size:13px}.grid{gap:10px}.card span{font-size:12px}}
 @media(max-width:360px){header{gap:4px}.logo{font-size:16px}nav{white-space:nowrap}.card{padding:11px}.card h3{font-size:16px}nav{gap:9px}.intro p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* BinHub navigation and local search */
+.logo{font:750 23px/1 system-ui;letter-spacing:-.8px}
+nav{gap:clamp(15px,2.2vw,30px)}
+h1{font:750 clamp(48px,5vw,74px)/1.04 system-ui;letter-spacing:-.055em;margin:8px 0 14px}
+h1 span{color:#26786b}
+.intro{padding-top:clamp(22px,2.6vw,38px)}
+.home{position:relative}
+.searchbox{position:relative;margin:-65px auto 34px;max-width:708px}
+form{display:flex;align-items:center;gap:12px;padding:8px 9px 8px 22px;border:1px solid #d3e2d9;border-radius:22px;background:#fff;box-shadow:0 8px 25px #154f4618,0 2px 6px #16433e09}
+form:focus-within{box-shadow:0 0 0 3px #88bcae,0 8px 25px #154f4618}
+form svg{width:23px;flex:none;color:#36675f}
+#q{padding:6px 0;border:0;min-width:0;outline:none;appearance:none}
+#q::placeholder{color:#6d7e7a}
+form button{margin:0;width:auto;white-space:nowrap;padding:10px 25px;border-radius:15px}
+form button:hover{background:#15463e}
+#matches{margin:12px auto 0;background:white;border-radius:18px;border:1px solid #dce6df;padding:4px 18px 10px;box-shadow:0 8px 24px #154f4609}
+#matches .bar{font-size:14px;margin:6px 0;color:#596e68}
+#resetSearch{background:transparent;color:#146359;width:auto;margin:0;padding:6px 0;font-size:14px}
+.hit{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e6ede7;padding:13px 4px;font-size:15px}
+.hit span{font-size:12px;color:#536e68;text-align:right;flex-shrink:0}
+.hit:hover,.hit:focus-visible{background:#f0f7f1}
+.found{outline:2px solid #4a9987;scroll-margin:24px}
+@media(max-width:850px){.searchbox{margin:-51px auto 25px}form{padding:6px 7px 6px 14px;gap:8px;border-radius:18px}form button{padding:9px 17px;border-radius:13px}.logo{font-size:20px}}
+@media(max-width:600px){.wide{display:none}.hero{height:304px}.intro{padding-top:23px}h1{font-size:46px}.searchbox{margin-top:-48px}form svg{width:19px}form button{padding:9px 13px;font-size:14px}#q::placeholder{font-size:13px}nav a:first-child{display:block}.hit{font-size:14px}#matches{padding:4px 12px 10px}.birds{transform:translate(0,40px)}}
+@media(max-width:360px){nav{gap:10px}nav a:first-child{display:none}.logo{font-size:18px}#q::placeholder{font-size:12px}form{gap:6px;padding-left:10px}form button{padding-inline:10px}}
 </style></head>
-<body id="top"><header><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#215952"/><circle cx="26" cy="12" r="4" fill="#ffcb91"/><path d="M4 26 15 12 27 27 33 21 37 26 Q20 34 4 26" fill="#eff2de"/><path d="M10 30 Q20 34 30 30" fill="none" stroke="#acd0bc"/></svg>suguobin.com</a><nav><a href="#deals">羊毛速递</a><a href="https://tools.suguobin.com/">工具箱</a><a href="https://github.com/suguobin2021">GitHub ↗</a></nav></header>
+<body id="top"><header><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#215952"/><circle cx="26" cy="12" r="4" fill="#ffcb91"/><path d="M4 26 15 12 27 27 33 21 37 26 Q20 34 4 26" fill="#eff2de"/><path d="M10 30 Q20 34 30 30" fill="none" stroke="#acd0bc"/></svg>BinHub</a><nav><a href="#deals">羊毛速递</a><a class="wide" href="#skills">Skills</a><a href="https://tools.suguobin.com/">工具箱</a><a class="wide" href="#games">游戏</a><a class="wide" href="#apps">应用</a><a class="wide" href="#blog">笔记</a><a href="https://github.com/suguobin2021">GitHub ↗</a></nav></header>
 <div class="hero">
 <svg class="art" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
 <defs>
@@ -66,8 +92,15 @@ textarea{min-height:150px}#play{min-height:165px;font-size:20px;touch-action:man
 <g transform="translate(794 329)" fill="#264e4e"><path d="M-35 -4Q-6 1 33 -4L23 4H-24Z"/><path d="M-6 -2V-48L-27 -5Z" fill="#fffbec"/><path d="M-3 -3V-40L16 -6Z" fill="#ce714c"/><path d="M-5 -50V0" stroke="#544638"/><path d="M-25 8H26L-15 10H13L-2 15Z" opacity=".4"/></g>
 <g class="birds" fill="none" stroke="#526e68" stroke-width="2.2" stroke-linecap="round"><path d="M443 169q10 0 16 8 4-10 15-11M481 150q6 0 10 5 3-7 10-8M472 186q6 0 10 5 3-7 10-8"/></g>
 </svg>
-<div class="intro"><div class="eyebrow">SUGUOBIN &nbsp; · &nbsp; DIGITAL GARDEN</div><h1>Bin 的数字花园</h1><p>收藏好用的工具，分享有趣的创造。</p></div></div>
-<main><div class="home"><div class="bar"><h2>探索花园</h2><small>EXPLORE &nbsp; / &nbsp; 08</small></div><div class="grid">
+<div class="intro"><div class="eyebrow">BIN 丨 AI 实测</div><h1>Bin<span>Hub</span></h1><p>好用的、免费的、有趣的，都在这里。</p></div></div>
+<main><div class="home"><div class="searchbox">
+<form role="search" id="search" autocomplete="off">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input id="q" type="search" aria-label="搜索全站资源、技能、工具和游戏" placeholder="搜资源、Skills、工具、游戏…" enterkeyhint="search" maxlength="90">
+<button type="submit">搜索</button>
+</form>
+<div id="matches" hidden><div class="bar"><span id="count" role="status"></span><button id="resetSearch" type="button">清空</button></div><div id="hits"></div></div>
+</div><div class="bar"><h2>探索分类</h2><small>EXPLORE &nbsp; / &nbsp; 08</small></div><div class="grid">
 <a class="card" href="#deals" style="--c:#af5538;--bg:#fce9dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C1 9 5 -3 12 9C19 -3 23 9 12 9"/></svg><i aria-hidden="true">↗</i><h3>羊毛速递</h3><span>AI 额度与免费资源</span></a>
 <a class="card" href="#skills" style="--c:#65529b;--bg:#eee9fb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3Q12 12 3 13Q12 14 12 22Q13 14 21 13Q13 12 12 3ZM19 2v6m-3-3h6"/></svg><i aria-hidden="true">↗</i><h3>GitHub Skills</h3><span>开源技能与工作流</span></a>
 <a class="card" href="https://tools.suguobin.com/" style="--c:#226a58;--bg:#dff3e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18v12H3z M8 8V4h8v4M3 13h18M10 13v2h4v-2"/></svg><i aria-hidden="true">↗</i><h3>在线工具箱</h3><span>文本去重与整理</span></a>
@@ -76,7 +109,7 @@ textarea{min-height:150px}#play{min-height:165px;font-size:20px;touch-action:man
 <a class="card" href="#ai" style="--c:#9c547c;--bg:#f9e7f0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18v13H8l-5 3zM8 10l3 2-3 2M14 14h3"/></svg><i aria-hidden="true">↗</i><h3>AI 工作台</h3><span>生成专属提示词</span></a>
 <a class="card" href="#templates" style="--c:#31717c;--bg:#dff1f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M12 11v7m-3-3 3 3 3-3"/></svg><i aria-hidden="true">↗</i><h3>模板下载</h3><span>选题与订单管理</span></a>
 <a class="card" href="#blog" style="--c:#766246;--bg:#efeadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg><i aria-hidden="true">↗</i><h3>实测笔记</h3><span>使用心得与开源作品</span></a></div></div>
-<section id="deals"><a class="back" href="#top">← 返回首页</a><h2>羊毛速递</h2><p>2026 年 12 月 7 日核对记录。下方额度和到期日可能仅适用于当时的账号，领取前请核对官方页面、绑卡要求和超额费用。</p><article><h3>FreeModel 免费档</h3><p>第三方中转，OpenAI 兼容接口。免费档每月 <b>100 万 plan tokens</b>，6 个模型可选（GPT、Grok、Claude Haiku、GLM、DeepSeek 系都有），30 天一周期。高峰期个别模型会过载，换一个或稍后重试即可。</p>第三方服务，入口待核实</article>
+<section id="deals"><a class="back" href="#top">← 返回首页</a><h2>羊毛速递</h2><a class="line" href="/radar/">免费额度雷达 · Free Quota Radar</a><p>2026 年 12 月 7 日核对记录。下方额度和到期日可能仅适用于当时的账号，领取前请核对官方页面、绑卡要求和超额费用。</p><article><h3>FreeModel 免费档</h3><p>第三方中转，OpenAI 兼容接口。免费档每月 <b>100 万 plan tokens</b>，6 个模型可选（GPT、Grok、Claude Haiku、GLM、DeepSeek 系都有），30 天一周期。高峰期个别模型会过载，换一个或稍后重试即可。</p>第三方服务，入口待核实</article>
 <article><h3>商汤 SenseNova · Token Plan</h3><p>公测期 <b>¥0/月</b>。通用池滚动 5 小时 12 万 tokens、每周 120 万；Flash-Lite 另有专属池。同一把 Key 可调 7 个模型（含 GLM、Kimi、DeepSeek 系），国内站与国际站不可串区。</p><a href="https://platform.sensenova.cn/">前往官网 ↗</a></article>
 <article><h3>Z.AI 国际站免费模型</h3><p>常驻 <b>$0 档</b>，不用订阅：glm-4.7-flash、glm-4.5-flash 免费调用，glm-4.6v-flash 视觉模型也免费。免费档偶发限流（429），等几十秒重试基本能过，稳定性一般、胜在长期有。</p><a href="https://docs.z.ai/">前往官网 ↗</a></article>
 <article><h3>智谱 BigModel 额度包</h3><p>已领到手的包还没过期：<b>全模型通用约 200 万 tokens</b>（旗舰模型也能走这个包）＋联网搜索 100 次。注意 Flash 系资源包已于 12 月 3 日到期作废，别再按旧攻略找了。</p><a href="https://bigmodel.cn/">前往官网 ↗</a></article>
@@ -92,7 +125,7 @@ textarea{min-height:150px}#play{min-height:165px;font-size:20px;touch-action:man
 <section id="templates"><a class="back" href="#top">← 返回首页</a><h2>模板下载</h2><p>CSV 空白模板含中文表头，可用 Excel 或表格软件打开。</p><a class="line" id="topics" download="选题表.csv">自媒体选题表 · CSV</a><a class="line" id="orders" download="订单表.csv">订单跟踪表 · CSV</a></section>
 <section id="blog"><a class="back" href="#top">← 返回首页</a><h2>实测笔记</h2><article><h3>AI 配音时，长句被截断怎么办？</h3><p>用 Fish Audio 做旁白时，我遇到过长句末尾缺字。可以先按停顿拆成短句，给每段编号，导出后对照原稿听一遍最后几个字。哪句缺字就重做哪句，剪辑时再拼起来。</p><a href="https://fish.audio/">Fish Audio ↗</a></article><a class="line" href="https://github.com/suguobin2021/backtest-doctor">我的开源项目 · Backtest Doctor</a><a class="line" href="https://github.com/suguobin2021">更多 GitHub 作品</a></section>
 </main>
-<footer><span>© 2026 suguobin.com</span><a href="#top">回到首页 ↑</a></footer>
+<footer><span>© 2026 BinHub · suguobin.com</span><a href="#top">回到首页 ↑</a></footer>
 <script>
 const $=id=>document.getElementById(id);
 let seed=183,rand=()=> (seed=seed*16807%2147483647)/2147483647;
@@ -119,4 +152,70 @@ $('apps').oninput=area;area();
 $('generate').onclick=()=>{const g=$('goal').value.trim();$('promptText').value=g?'请帮我完成以下任务：'+g+'。目标读者是'+($('reader').value.trim()||'普通读者')+'。先判断是否缺少关键信息，必要时提出最多三个问题。用简明的中文给出一份可直接使用的成稿，附一个具体例子，标记未经核实的信息。':'请先填写任务。'};
 for(const [id,header] of [['topics','选题,平台,目标读者,开场,素材来源,发布日期,状态,播放量,收藏,复盘'],['orders','订单号,客户,项目,金额,成本,已收款,交付日期,状态,备注']]){
  $(id).href=URL.createObjectURL(new Blob(['\ufeff'+header+'\r\n'],{type:'text/csv;charset=utf-8'}))}
+
+// Index visible titles and details, never the user's input.
+const catalogue=[];
+const terms={
+ deals:'羊毛速递 福利 白嫖 免费资源 API 限免 额度',
+ skills:'GitHub Skills 技能 工作流 开源',
+ games:'个人游戏 小游戏 反应力 反应速度 挑战',
+ apps:'应用中心 木工 木作 柜子 面积 算量 榻榻米 计算器',
+ ai:'AI工作台 AI 工作台 prompt 提示词 生成器 写作',
+ templates:'模板下载 表格 Excel CSV',
+ blog:'实测笔记 博客 作品集'
+};
+function normalize(s){return s.normalize('NFKC').toLowerCase().replace(/[·.\/，、_-]/g,' ').replace(/\s+/g,' ').trim()}
+function indexItem(title,label,url,keywords,node){
+ catalogue.push({title,label,url,node,key:normalize(title+' '+label+' '+keywords)})
+}
+for(const section of document.querySelectorAll('main section')){
+ const id=section.id;
+ for(const node of section.querySelectorAll('article,.line')){
+  const article=node.tagName==='ARTICLE';
+  const title=(article?node.querySelector('h3'):node).textContent.trim();
+  const external=!article&&!node.download;
+  const label=id==='deals'&&article?(node.textContent.includes('已结束')?'已结束':'历史记录'):section.querySelector('h2').textContent;
+  let extra=section.querySelector('h2').textContent+' '+terms[id]+' '+(article?node.textContent:'');
+  if(node.id==='topics') extra+=' 内容 运营 视频 规划';
+  if(node.id==='orders') extra+=' 订单管理 客户 跟踪 收款';
+  if(title.includes('Radar'))extra+=' 云服务器 VPS 云计算 算力';
+  if(title.includes('Backtest'))extra+=' 量化 回测 检查';
+  if(title.includes('Anthropic'))extra+=' Claude';
+  if(title.includes('配音')||title.includes('Fish Audio'))extra+=' 语音合成 配音 TTS';
+  indexItem(title,label,external?node.getAttribute('href'):'#'+id,extra,external?null:node)
+ }
+}
+indexItem('文本去重与整理','在线工具箱','https://tools.suguobin.com/','在线工具箱 去重复 清理空行 链接 排版 文本处理 字符串 关键词 TXT');
+const query=$('q');
+let pendingHit=null;
+function runSearch(){
+ const q=normalize(query.value), tokens=q.split(' ').filter(Boolean);
+ $('matches').hidden=!q;
+ $('hits').replaceChildren();
+ if(!q)return;
+ const matches=catalogue.filter(item=>tokens.every(t=>item.key.includes(t)||item.key.replace(/\s/g,'').includes(t)))
+ .sort((a,b)=>Number(a.label==='已结束')-Number(b.label==='已结束')||Number(normalize(b.title).includes(q))-Number(normalize(a.title).includes(q)));
+ $('count').textContent=matches.length?'找到 '+matches.length+' 项':'暂无匹配，试试「去重」或「配音」';
+ for(const item of matches){
+  const link=document.createElement('a'),tag=document.createElement('span');
+  link.className='hit';link.href=item.url;link.textContent=item.title;
+  tag.textContent=item.label+(item.node?' →':' ↗');link.append(tag);
+  link.addEventListener('click',event=>{if(!event.metaKey&&!event.ctrlKey)pendingHit=item.node});
+  $('hits').append(link)
+ }
+}
+query.oninput=runSearch;
+$('search').onsubmit=e=>{e.preventDefault();runSearch();if(!normalize(query.value)){query.focus();return}
+ query.blur();$('search').scrollIntoView({block:'start'});$('hits').querySelector('a')?.focus({preventScroll:true})};
+function resetSearch(){query.value='';runSearch();query.focus()}
+$('resetSearch').onclick=resetSearch;
+query.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing)resetSearch()});
+window.addEventListener('hashchange',()=>{
+ document.querySelectorAll('.found').forEach(n=>n.classList.remove('found'));
+ if(pendingHit&&pendingHit.closest('section').matches(':target')){
+  pendingHit.classList.add('found');pendingHit.scrollIntoView({block:'center'})
+ }else if((!location.hash||location.hash==='#top')&&normalize(query.value))$('search').scrollIntoView();
+ pendingHit=null
+});
+window.addEventListener('pageshow',runSearch);
 </script></body></html>
