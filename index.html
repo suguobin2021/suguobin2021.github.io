@@ -109,7 +109,11 @@ form button:hover{background:#15463e}
 <a class="card" href="#ai" style="--c:#9c547c;--bg:#f9e7f0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18v13H8l-5 3zM8 10l3 2-3 2M14 14h3"/></svg><i aria-hidden="true">↗</i><h3>AI 工作台</h3><span>生成专属提示词</span></a>
 <a class="card" href="#templates" style="--c:#31717c;--bg:#dff1f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M12 11v7m-3-3 3 3 3-3"/></svg><i aria-hidden="true">↗</i><h3>模板下载</h3><span>选题与订单管理</span></a>
 <a class="card" href="#blog" style="--c:#766246;--bg:#efeadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg><i aria-hidden="true">↗</i><h3>实测笔记</h3><span>使用心得与开源作品</span></a></div></div>
-<section id="deals"><a class="back" href="#top">← 返回首页</a><h2>羊毛速递</h2><a class="line" href="/radar/">免费额度雷达 · Free Quota Radar</a><p>2026 年 12 月 7 日核对记录。下方额度和到期日可能仅适用于当时的账号，领取前请核对官方页面、绑卡要求和超额费用。</p><article><h3>FreeModel 免费档</h3><p>第三方中转，OpenAI 兼容接口。免费档每月 <b>100 万 plan tokens</b>，6 个模型可选（GPT、Grok、Claude Haiku、GLM、DeepSeek 系都有），30 天一周期。高峰期个别模型会过载，换一个或稍后重试即可。</p>第三方服务，入口待核实</article>
+<section id="deals"><a class="back" href="#top">← 返回首页</a><h2>羊毛速递</h2><a class="line" href="/radar/">免费额度雷达 · Free Quota Radar</a><p>12 月 16 日新增 · 经官网规则核对，未作个人领取或调用实测。最新有效性、领取条件和截止时间请查看雷达。</p><article data-review-date="2026-12-16"><h3>云知声 U Plan Free</h3><p>每周 2500 积分；5 小时窗口 500 积分</p><a href="https://maas.unisound.com/token-plan">官方规则 ↗</a></article>
+<article data-review-date="2026-12-16"><h3>E2B Hobby 沙箱体验</h3><p>一次性 $100 使用额度，按量扣减；部分账号需支付 $5 不退验证费。</p><a href="https://e2b.dev/pricing">官方规则 ↗</a></article>
+<article data-review-date="2026-12-16"><h3>MOSS-Live-1.1 实时通话限免</h3><p>12 月 16 日核对时，指定模型语音、视频通话 0 元/分钟。预计 12 月 21 日 15:00 结束（官方未注时区）；12 月 21 日零点起以重新核验为准。</p><a href="https://platform.moss.cn/pricing">官方规则 ↗</a></article>
+<article data-review-date="2026-12-16"><h3>CCode Free 编程额度</h3><p>每月 $10 使用额度；免绑卡</p><a href="https://ccode.si/docs/plans/free-plan">官方规则 ↗</a></article>
+<p>2026 年 12 月 7 日核对记录。下方额度和到期日可能仅适用于当时的账号，领取前请核对官方页面、绑卡要求和超额费用。</p><article><h3>FreeModel 免费档</h3><p>第三方中转，OpenAI 兼容接口。免费档每月 <b>100 万 plan tokens</b>，6 个模型可选（GPT、Grok、Claude Haiku、GLM、DeepSeek 系都有），30 天一周期。高峰期个别模型会过载，换一个或稍后重试即可。</p>第三方服务，入口待核实</article>
 <article><h3>商汤 SenseNova · Token Plan</h3><p>公测期 <b>¥0/月</b>。通用池滚动 5 小时 12 万 tokens、每周 120 万；Flash-Lite 另有专属池。同一把 Key 可调 7 个模型（含 GLM、Kimi、DeepSeek 系），国内站与国际站不可串区。</p><a href="https://platform.sensenova.cn/">前往官网 ↗</a></article>
 <article><h3>Z.AI 国际站免费模型</h3><p>常驻 <b>$0 档</b>，不用订阅：glm-4.7-flash、glm-4.5-flash 免费调用，glm-4.6v-flash 视觉模型也免费。免费档偶发限流（429），等几十秒重试基本能过，稳定性一般、胜在长期有。</p><a href="https://docs.z.ai/">前往官网 ↗</a></article>
 <article><h3>智谱 BigModel 额度包</h3><p>已领到手的包还没过期：<b>全模型通用约 200 万 tokens</b>（旗舰模型也能走这个包）＋联网搜索 100 次。注意 Flash 系资源包已于 12 月 3 日到期作废，别再按旧攻略找了。</p><a href="https://bigmodel.cn/">前往官网 ↗</a></article>
@@ -174,7 +178,7 @@ for(const section of document.querySelectorAll('main section')){
   const article=node.tagName==='ARTICLE';
   const title=(article?node.querySelector('h3'):node).textContent.trim();
   const external=!article&&!node.download;
-  const label=id==='deals'&&article?(node.textContent.includes('已结束')?'已结束':'历史记录'):section.querySelector('h2').textContent;
+  const label=id==='deals'&&article?(node.textContent.includes('已结束')?'已结束':node.dataset.reviewDate?'12月16日核对':'历史记录'):section.querySelector('h2').textContent;
   let extra=section.querySelector('h2').textContent+' '+terms[id]+' '+(article?node.textContent:'');
   if(node.id==='topics') extra+=' 内容 运营 视频 规划';
   if(node.id==='orders') extra+=' 订单管理 客户 跟踪 收款';
