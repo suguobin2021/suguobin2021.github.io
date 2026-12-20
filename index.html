@@ -171,6 +171,120 @@ body.reading-world{background:#faf8f1}
 #hits a span{max-width:43%;overflow-wrap:anywhere}
 @media(max-width:500px){.bhbar{margin-bottom:14px}.bhbar h2{font-size:21px}.bhbar a{font-size:13px}}
 @media print{@page{size:A4;margin:15mm}body.reading-world{background:white}}
+/* 类目完善：GitHub Skills、个人游戏、应用中心、AI 工作台、模板下载、实测笔记 */
+article[id]{scroll-margin-top:16px}
+.gcard,.tool,.ptool{outline:none}
+.tally{font-size:14px;color:#5e706c;margin:-10px 0 12px}
+.group{font:600 14px/1.6 system-ui;letter-spacing:.06em;color:#805438;margin:26px 0 8px}
+.group i,.tally i{font-style:normal;color:#69837d;font-weight:500}
+.line.entry{align-items:center;padding:16px 18px}
+.entry .tx{flex:1;min-width:0}
+.entry .tx b{display:block;font-size:16px;line-height:1.5}
+.entry .tx span{display:block;font-size:14px;font-weight:400;color:#5e706c;margin-top:4px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.gcard button,.tool button,.ptool button,.jump button{touch-action:manipulation;-webkit-tap-highlight-color:#15725618}
+.jump button{width:auto;margin:0;padding:10px 14px;min-height:44px;border:1px solid #bdd3c9;border-radius:999px;background:#fff;color:#186454;font-size:14px;line-height:1.4}
+.jump button:hover{background:#edf3e9}
+.hud{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:#5e706c;margin:10px 0}
+.hud b{color:#193e3d;font-variant-numeric:tabular-nums;margin-left:3px}
+.gcard output,.tool output{line-height:1.8}
+.tool select,.ptool select{font:inherit;border:1px solid #bdd3c9;border-radius:10px;padding:10px;width:100%;background:#fff;color:inherit;min-height:46px}
+.tool .frow{display:flex;gap:10px;flex-wrap:wrap}
+.tool .frow>label{flex:1 1 120px;min-width:0;margin:12px 0}
+.tool .sub{font-size:13px;color:#69837d;margin:-2px 0 8px}
+.tool .pill{width:auto;margin:0 6px 8px 0;padding:10px 14px;min-height:44px;background:#fff;color:#186454;border:1px solid #bdd3c9;font-size:14px;border-radius:999px}
+.tool .pill:hover{background:#edf3e9}
+.srow{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:14px;margin:6px 0}
+.srow i{display:block;height:10px;border-radius:5px;background:#e3e9e3;overflow:hidden}
+.srow i b{display:block;height:100%;background:var(--c)}
+.srow span:last-child{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptool .frow{display:flex;gap:10px;flex-wrap:wrap}
+.ptool .frow>label{flex:1 1 150px;min-width:0}
+.ptool .pout{min-height:190px}
+.ptool .pin{min-height:104px}
+.pcopy{background:#186454}
+
+/* 记忆翻牌 */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:360px;margin:12px auto}
+.mem button{aspect-ratio:1;margin:0;padding:0;border:0;border-radius:12px;background:#235d51 radial-gradient(#ffffff38 1.6px,transparent 2.4px) 0 0/13px 13px;display:grid;place-items:center;transition:background .15s,box-shadow .15s}
+.mem button svg{width:58%;height:58%;color:var(--c);visibility:hidden}
+.mem button[data-s=star]{--c:#d99b1e}.mem button[data-s=heart]{--c:#cf5147}.mem button[data-s=moon]{--c:#6f63b8}.mem button[data-s=leaf]{--c:#3f9a6b}
+.mem button[data-s=fish]{--c:#3f86c5}.mem button[data-s=flower]{--c:#d977a8}.mem button[data-s=cloud]{--c:#4f93a8}.mem button[data-s=sun]{--c:#e2793b}
+.mem button.up{background:#fff;box-shadow:inset 0 0 0 2px #bdd3c9}
+.mem button.done{background:#e6f3e9;box-shadow:inset 0 0 0 2px #4a9987}
+.mem button.up svg,.mem button.done svg{visibility:visible;animation:gpop .2s ease-out}
+@keyframes gpop{0%{transform:scale(.4)}70%{transform:scale(1.14)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.mem button{transition:none}.mem button.up svg,.mem button.done svg{animation:none}}
+
+/* 打地鼠 */
+.moles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:340px;margin:12px auto}
+.moles button{position:relative;aspect-ratio:1;margin:0;padding:0;border:1px solid #cfe0cc;border-radius:16px;background:#e2eedb;overflow:hidden;transition:background .1s}
+.moles .pit{position:absolute;z-index:2;left:9%;right:9%;bottom:7%;height:24%;border-radius:50%;background:#6d5a47;box-shadow:inset 0 5px 7px #00000042}
+.moles .mole{position:absolute;z-index:1;left:19%;width:62%;bottom:16%;transform:translateY(115%);transition:transform .12s ease-out}
+.moles .mole svg{display:block;width:100%;height:auto;color:#a9744b}
+.moles button.up .mole{transform:translateY(0)}
+.moles button.gold .mole svg{color:#e0a52b}
+.moles button.whack{background:#fbe3dc}
+
+/* 2048 */
+.t48{position:relative;max-width:340px;aspect-ratio:1;margin:12px auto;padding:8px;border-radius:14px;background:#235d51;user-select:none;-webkit-user-select:none}
+.t48.live{touch-action:none}
+.t48:focus-visible{outline:3px solid #c76f46;outline-offset:3px}
+.t48-bg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;height:100%}
+.t48-bg i{background:#ffffff21;border-radius:8px}
+.t48-tiles{position:absolute;inset:8px}
+.t48-tiles .tt{--gap:8px;position:absolute;width:calc((100% - 3*var(--gap))/4);height:calc((100% - 3*var(--gap))/4);transform:translate(calc(var(--c)*(100% + var(--gap))),calc(var(--r)*(100% + var(--gap))));display:grid;place-items:center;border-radius:8px;background:#faf6ec;color:#193e3d;font:700 clamp(20px,7.4vw,30px)/1 system-ui;font-variant-numeric:tabular-nums}
+.tt.d3{font-size:clamp(16px,5.8vw,24px)}.tt.d4{font-size:clamp(13px,4.8vw,20px)}.tt.d5{font-size:clamp(11px,4vw,17px)}
+.tt[data-v="4"]{background:#f0e4c7}.tt[data-v="8"]{background:#f3c892;color:#5b3a12}.tt[data-v="16"]{background:#eba96a;color:#fff}.tt[data-v="32"]{background:#e38a52;color:#fff}.tt[data-v="64"]{background:#d96f3f;color:#fff}
+.tt[data-v="128"]{background:#4f9583;color:#fff}.tt[data-v="256"]{background:#2f7c6b;color:#fff}.tt[data-v="512"]{background:#1f6557;color:#fff}.tt[data-v="1024"]{background:#193e3d;color:#fff}
+.tt[data-v="2048"]{background:#a44d24;color:#fff}.tt.hi{background:#153f3a;color:#ffd9a8}
+.tt.new{animation:gpop .16s ease-out}.tt.bump{animation:gbump .18s ease-out}
+@keyframes gbump{0%{transform:translate(calc(var(--c)*(100% + var(--gap))),calc(var(--r)*(100% + var(--gap)))) scale(.82)}100%{transform:translate(calc(var(--c)*(100% + var(--gap))),calc(var(--r)*(100% + var(--gap)))) scale(1)}}
+.t48-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:8px;background:#f8f9f4e8;text-align:center;pointer-events:none}
+.t48-over[hidden],.t48-over .acts[hidden]{display:none}
+.t48-over b{font:700 28px/1.3 Georgia,"Songti SC","Noto Serif CJK SC",serif}
+.t48-over span{font-size:15px;color:#455f59}
+.t48-over.act{pointer-events:auto}
+.t48-over .acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.t48-over button{width:auto;margin:0;padding:10px 14px;min-height:44px}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-auto-rows:48px;gap:6px;justify-content:center;margin:12px 0 0}
+.dpad button{margin:0;padding:0;font-size:20px;border-radius:10px}
+.dpad .up{grid-area:1/2}.dpad .lf{grid-area:2/1}.dpad .dn{grid-area:2/2}.dpad .rt{grid-area:2/3}
+@media(prefers-reduced-motion:reduce){.tt.new,.tt.bump{animation:none}}
+
+/* 颜色反应 */
+.stroop{min-height:124px;display:grid;place-items:center;border-radius:14px;background:#eef3ec;padding:16px;margin:12px 0;font:700 clamp(44px,13vw,60px)/1.2 Georgia,"Songti SC","Noto Serif CJK SC",serif;text-align:center;transition:background .12s}
+.stroop.ok{background:#dff3e8}.stroop.bad{background:#fbe3dc}
+.stroop.idle{font:600 17px/1.6 system-ui;color:#5e706c}
+.cbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cbtns button{margin:0;padding:12px 4px;min-height:54px;font-size:17px;font-weight:700;border-radius:12px}
+.cbtns button:disabled{opacity:.5;cursor:default}
+.cbtns .c0{background:#d1453b}.cbtns .c1{background:#e3a71f;color:#3a2a05}.cbtns .c2{background:#2f9a62}.cbtns .c3{background:#3b78c9}
+
+/* 打字速度 */
+.ttarget{font-size:20px;line-height:1.9;letter-spacing:.04em;background:#eef3ec;border-radius:14px;padding:14px 18px;margin:12px 0;min-height:98px;color:#455f59}
+.ttarget i{font-style:normal}
+.ttarget i.ok{color:#186454}.ttarget i.bad{color:#fff;background:#cf5147;border-radius:4px}.ttarget i.now{box-shadow:inset 0 -3px #c76f46}
+.tin{min-height:48px}
+
+/* 实测笔记 */
+.notes article ol,.notes article ul{padding-left:1.4em;margin:6px 0}
+.notes li{margin:5px 0;color:#455f59}
+.notes article li::marker{color:#186454;font-weight:700}
+.note h4{font-size:15px;color:#805438;margin:16px 0 2px}
+.note>p:last-child{margin-bottom:0}
+.note>p:last-child a{display:inline-block;min-height:44px;line-height:42px;padding:0 16px;border:1px solid #bdd3c9;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600}
+.note>p:last-child a:hover{background:#edf3e9}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0 4px}
+.tags li{font-size:12px;line-height:1.6;color:#5a4a8a;background:#eee9fb;border-radius:999px;padding:2px 10px}
+@media(max-width:600px){.line.entry{padding:14px}.entry .tx b{font-size:15px}.tally{font-size:13px}.stroop{min-height:104px}.cbtns button{min-height:48px}.ttarget{font-size:18px;padding:12px 14px}}
+.t48-tiles .tt.new{animation:none}
+.gcard:focus-visible,.tool:focus-visible,.ptool:focus-visible{outline:3px solid #af5538}
+.tool output,.gcard output{white-space:pre-line;overflow-wrap:anywhere}
+.ptool textarea{width:100%}
+.gcard .tin[readonly]{background:#f4f6f3}
+@media(prefers-reduced-motion:reduce){.moles .mole{transition:none}}
+
 </style></head>
 <body id="top"><header><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#215952"/><circle cx="26" cy="12" r="4" fill="#ffcb91"/><path d="M4 26 15 12 27 27 33 21 37 26 Q20 34 4 26" fill="#eff2de"/><path d="M10 30 Q20 34 30 30" fill="none" stroke="#acd0bc"/></svg>BinHub</a><nav><a href="#deals">羊毛速递</a><a class="wide" href="#skills">Skills</a><a href="https://tools.suguobin.com/">工具箱</a><a class="wide" href="#games">游戏</a><a class="wide" href="#apps">应用</a><a class="wide" href="#blog">笔记</a><a href="https://github.com/suguobin2021">GitHub ↗</a></nav></header>
 <div class="hero">
@@ -220,10 +334,10 @@ body.reading-world{background:#faf8f1}
 <a class="card" href="#deals" style="--c:#af5538;--bg:#fce9dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C1 9 5 -3 12 9C19 -3 23 9 12 9"/></svg><i aria-hidden="true">↗</i><h3>羊毛速递</h3><span>AI 额度与免费资源</span></a>
 <a class="card" href="#skills" style="--c:#65529b;--bg:#eee9fb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3Q12 12 3 13Q12 14 12 22Q13 14 21 13Q13 12 12 3ZM19 2v6m-3-3h6"/></svg><i aria-hidden="true">↗</i><h3>GitHub Skills</h3><span>开源技能与工作流</span></a>
 <a class="card" href="https://tools.suguobin.com/" style="--c:#226a58;--bg:#dff3e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18v12H3z M8 8V4h8v4M3 13h18M10 13v2h4v-2"/></svg><i aria-hidden="true">↗</i><h3>在线工具箱</h3><span>文本去重与整理</span></a>
-<a class="card" href="#games" style="--c:#406da0;--bg:#e3effa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M8 6h8Q20 6 21 14T16 17H8Q2 22 3 14T8 6ZM8 10v4m-2-2h4m5 1h.4m2-2h.4"/></svg><i aria-hidden="true">↗</i><h3>个人游戏</h3><span>挑战你的反应速度</span></a>
-<a class="card" href="#apps" style="--c:#93661f;--bg:#fbf0d5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17.5 14v7M14 17.5h7"/></svg><i aria-hidden="true">↗</i><h3>应用中心</h3><span>木作面积计算器</span></a>
-<a class="card" href="#ai" style="--c:#9c547c;--bg:#f9e7f0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18v13H8l-5 3zM8 10l3 2-3 2M14 14h3"/></svg><i aria-hidden="true">↗</i><h3>AI 工作台</h3><span>生成专属提示词</span></a>
-<a class="card" href="#templates" style="--c:#31717c;--bg:#dff1f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M12 11v7m-3-3 3 3 3-3"/></svg><i aria-hidden="true">↗</i><h3>模板下载</h3><span>选题与订单管理</span></a>
+<a class="card" href="#games" style="--c:#406da0;--bg:#e3effa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M8 6h8Q20 6 21 14T16 17H8Q2 22 3 14T8 6ZM8 10v4m-2-2h4m5 1h.4m2-2h.4"/></svg><i aria-hidden="true">↗</i><h3>个人游戏</h3><span>反应与益智小游戏</span></a>
+<a class="card" href="#apps" style="--c:#93661f;--bg:#fbf0d5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17.5 14v7M14 17.5h7"/></svg><i aria-hidden="true">↗</i><h3>应用中心</h3><span>装修与生活计算器</span></a>
+<a class="card" href="#ai" style="--c:#9c547c;--bg:#f9e7f0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18v13H8l-5 3zM8 10l3 2-3 2M14 14h3"/></svg><i aria-hidden="true">↗</i><h3>AI 工作台</h3><span>提示词模板一键生成</span></a>
+<a class="card" href="#templates" style="--c:#31717c;--bg:#dff1f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M12 11v7m-3-3 3 3 3-3"/></svg><i aria-hidden="true">↗</i><h3>模板下载</h3><span>装修记账等实用表格</span></a>
 <a class="card" href="#blog" style="--c:#766246;--bg:#efeadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg><i aria-hidden="true">↗</i><h3>实测笔记</h3><span>使用心得与开源作品</span></a></div></div>
 <section id="pets" class="world-page paw">
   <div class="pathway"><a class="back" href="#top">← 返回首页</a><a href="#kids">童趣世界 →</a></div>
@@ -308,13 +422,77 @@ body.reading-world{background:#faf8f1}
 <article><h3>Fish Audio · S3 Pro 免费版</h3><p>语音合成模型 s3-pro-free 与付费版<b>同一个模型</b>，调用价 $0。做配音、旁白直接用免费版即可；长句合成偶有截断，分段合成更稳。</p><a href="https://fish.audio/">前往官网 ↗</a></article>
 <article><h3>Exa 搜索 API 免费额</h3><p>AI 搜索 API，每月 <b>$10 免费额度</b>：搜索约 $0.007/次、抓网页正文约 $0.001/页，轻量使用一个月基本花不完。需要先绑卡完成支付验证，<b>到额就停、别超额走卡</b>。</p><a href="https://exa.ai/">前往官网 ↗</a></article>
 <article><h3>MLH 开源周 · X Premium 免费领</h3><p>兑换已于 2026 年 12 月 11 日截止。</p>已结束</article></section>
-<section id="skills"><a class="back" href="#top">← 返回首页</a><h2>GitHub Skills</h2><p>在仓库里打开技能目录，先阅读 SKILL.md 和脚本权限，再按项目说明安装。</p><a class="line" href="https://github.com/openai/skills">OpenAI · Codex 技能库</a><a class="line" href="https://github.com/anthropics/skills">Anthropic · Skills 示例</a></section>
+<section id="skills"><a class="back" href="#top">← 返回首页</a><h2>GitHub Skills</h2><p class="tally" data-tally="skills"></p><p>挑一个任务，从仓库说明和示例开始。安装前请阅读 SKILL.md，核对脚本、文件访问范围和所需权限。部分项目另有付费服务。</p>
+<h3 class="group">官方技能库与规范<i data-n></i></h3>
+<a class="line entry" href="https://github.com/openai/plugins"><span class="tx"><b>OpenAI Plugins</b><span>从 Codex 官方示例学习如何把技能、工具和 MCP 服务组合成插件。</span></span></a>
+<a class="line entry" href="https://github.com/cloudflare/skills"><span class="tx"><b>Cloudflare Skills</b><span>学习用 Workers 构建应用，查阅 D1、R2 和部署工具的用法。操作真实项目之前先核对账号与权限。</span></span></a>
+<a class="line entry" href="https://github.com/anthropics/skills"><span class="tx"><b>Anthropic · Skills 示例</b><span>Claude 官方技能示例，含 docx、pdf、pptx、xlsx 文档技能和技能模板，适合第一次写 SKILL.md、想照着例子做的人。</span></span></a>
+<a class="line entry" href="https://github.com/anthropics/knowledge-work-plugins"><span class="tx"><b>Anthropic · Knowledge Work Plugins</b><span>按岗位打包的办公插件：销售、客服、产品、营销、法务、财务、数据等，适合想把 Claude 接进日常工作流的知识工作者。</span></span></a>
+<a class="line entry" href="https://github.com/vercel-labs/agent-skills"><span class="tx"><b>Vercel · Agent Skills</b><span>Vercel 工程团队整理的 React、Next.js 性能优化规则，外加界面审查清单和项目降本排查，适合前端开发者和站长。</span></span></a>
+<a class="line entry" href="https://github.com/github/awesome-copilot"><span class="tx"><b>GitHub · Awesome Copilot</b><span>社区贡献的 Copilot 指令、智能体、技能和插件，配套网站可全文搜索，适合在 VS Code 里用 Copilot 的人。</span></span></a>
+<a class="line entry" href="https://github.com/google-labs-code/stitch-skills"><span class="tx"><b>Google · Stitch Design Skills</b><span>配合 Google Stitch 的界面设计技能：文字生成设计稿、设计稿转 React 组件等。连接服务前请查阅项目的授权说明。</span></span></a>
+<a class="line entry" href="https://github.com/agentskills/agentskills"><span class="tx"><b>Agent Skills 开放标准</b><span>Agent Skills 格式的规范与文档：一个文件夹加一份 SKILL.md 就是一个技能，适合想自己写技能，或让自己的工具兼容技能格式的人。</span></span></a>
+<h3 class="group">社区技能集<i data-n></i></h3>
+<a class="line entry" href="https://github.com/obra/superpowers"><span class="tx"><b>Superpowers</b><span>一整套给编码智能体用的软件开发方法论：先问清需求、出设计、列计划、再动手，适合希望 AI 按流程做事而不是乱写一气的开发者。</span></span></a>
+<a class="line entry" href="https://github.com/trailofbits/skills"><span class="tx"><b>Trail of Bits Skills</b><span>安全公司 Trail of Bits 开源的审计技能：智能合约审查、代码审计、CVSS 评分等，适合做安全研究和代码审计的人。</span></span></a>
+<a class="line entry" href="https://github.com/wshobson/agents"><span class="tx"><b>wshobson/agents</b><span>用 Markdown 写一次、可装到多种编码工具的插件、智能体和技能合集，覆盖 Python、JavaScript、代码审查、测试和基础设施，适合想要现成大合集的人。</span></span></a>
+<a class="line entry" href="https://github.com/pbakaus/impeccable"><span class="tx"><b>Impeccable</b><span>给编码智能体的设计词汇表：去掉千篇一律的「AI 味」页面，自带设计评审和无障碍审计，适合在意界面观感的前端和设计师。</span></span></a>
+<a class="line entry" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"><span class="tx"><b>UI UX Pro Max</b><span>按项目需求给出配色、字体和版式方案的界面设计技能，适合不太擅长视觉设计、又想要专业效果的开发者。</span></span></a>
+<a class="line entry" href="https://github.com/davila7/claude-code-templates"><span class="tx"><b>Claude Code Templates</b><span>按组件浏览 Claude Code 技能、子智能体、命令与钩子，方便挑选适合自己项目的配置。</span></span></a>
+<h3 class="group">精选清单<i data-n></i></h3>
+<a class="line entry" href="https://github.com/ComposioHQ/awesome-claude-skills"><span class="tx"><b>Awesome Claude Skills</b><span>按用途分类的 Claude Skills 与插件大清单，适合还没想好装哪个、想先浏览一圈再挑的人。</span></span></a>
+<a class="line entry" href="https://github.com/hesreallyhim/awesome-claude-code"><span class="tx"><b>Awesome Claude Code</b><span>人工挑选的 Claude Code 资源清单：技能、插件、工具、教程和使用笔记都有，适合想深入折腾 Claude Code 的人。</span></span></a>
+<h3 class="group">MCP 相关<i data-n></i></h3>
+<a class="line entry" href="https://github.com/modelcontextprotocol/servers"><span class="tx"><b>MCP 参考服务器</b><span>MCP 官方的参考实现（文件系统、Git、抓取网页等），定位是教学示例而非生产方案，适合想看懂 MCP 服务器怎么写的开发者。</span></span></a>
+<a class="line entry" href="https://github.com/modelcontextprotocol/registry"><span class="tx"><b>MCP Registry</b><span>MCP 官方注册表，相当于 MCP 服务器的应用商店，这里是它的源码与文档，适合要发布自己的服务器或做接入的开发者。</span></span></a>
+<a class="line entry" href="https://github.com/modelcontextprotocol/python-sdk"><span class="tx"><b>MCP Python SDK</b><span>用 Python 写 MCP 服务器和客户端的官方 SDK，支持 stdio 和 HTTP 传输，适合 Python 开发者。</span></span></a>
+<a class="line entry" href="https://github.com/modelcontextprotocol/typescript-sdk"><span class="tx"><b>MCP TypeScript SDK</b><span>官方 TypeScript SDK，可写 MCP 服务器、客户端和中间件，适合用 Node.js、Bun 或 Deno 的开发者。</span></span></a>
+<a class="line entry" href="https://github.com/github/github-mcp-server"><span class="tx"><b>GitHub MCP Server</b><span>GitHub 官方的 MCP 服务器，让 AI 读写仓库、处理 Issue 和 PR、查看 Actions 运行情况，适合天天泡在 GitHub 上的人。</span></span></a>
+<a class="line entry" href="https://github.com/punkpeye/awesome-mcp-servers"><span class="tx"><b>Awesome MCP Servers</b><span>按领域分类的 MCP 服务器清单，适合想给 AI 找现成工具、再逐个评估的人。</span></span></a>
+<a class="line entry" href="https://github.com/mcp-use/mcp-use"><span class="tx"><b>mcp-use</b><span>TypeScript 写的 MCP 框架，自带 Inspector 调试器，适合想快速搭一个 MCP 服务器或 MCP 应用的开发者。</span></span></a></section>
 
-<section id="games"><a class="back" href="#top">← 返回首页</a><h2>个人游戏</h2><article><h3>湖面信号</h3><p>点开始，等按钮变橙色再点一下。提前点击算抢跑。</p><button id="play">开始挑战</button><output id="score" aria-live="polite"></output></article></section>
-<section id="apps"><a class="back" href="#top">← 返回首页</a><h2>应用中心</h2><article><h3>木作面积计算器</h3><p>按投影面积估算，柜高不足 1 米按 1 米算。榻榻米高度不足 1 米且宽度超过 1 米时按长 × 宽算。</p><label>长度 · 米<input id="m0" type="number" min="0" step="any" value="2.4"></label><label>高度 · 米<input id="m1" type="number" min="0" step="any" value="2"></label><label>宽度（仅榻榻米） · 米<input id="m2" type="number" min="0" step="any" value="0.6"></label><label><input type="checkbox" id="tatami" style="width:auto"> 榻榻米</label><output id="area"></output></article></section>
-<section id="ai"><a class="back" href="#top">← 返回首页</a><h2>AI 工作台</h2><article><h3>提示词生成器</h3><label>想让 AI 帮你做什么？<input id="goal" placeholder="例如，为一款免费工具写视频脚本"></label><label>目标读者<input id="reader" placeholder="例如，第一次使用 AI 的人"></label><button id="generate">生成提示词</button><label>复制后可粘贴到常用 AI 工具<textarea id="promptText" readonly></textarea></label></article></section>
-<section id="templates"><a class="back" href="#top">← 返回首页</a><h2>模板下载</h2><p>CSV 空白模板含中文表头，可用 Excel 或表格软件打开。</p><a class="line" id="topics" download="选题表.csv">自媒体选题表 · CSV</a><a class="line" id="orders" download="订单表.csv">订单跟踪表 · CSV</a></section>
-<section id="blog"><a class="back" href="#top">← 返回首页</a><h2>实测笔记</h2><article><h3>AI 配音时，长句被截断怎么办？</h3><p>用 Fish Audio 做旁白时，我遇到过长句末尾缺字。可以先按停顿拆成短句，给每段编号，导出后对照原稿听一遍最后几个字。哪句缺字就重做哪句，剪辑时再拼起来。</p><a href="https://fish.audio/">Fish Audio ↗</a></article><a class="line" href="https://github.com/suguobin2021/backtest-doctor">我的开源项目 · Backtest Doctor</a><a class="line" href="https://github.com/suguobin2021">更多 GitHub 作品</a></section>
+<section id="games"><a class="back" href="#top">← 返回首页</a><h2>个人游戏</h2><p class="tally" data-tally="games"></p><p>都是不联网的小游戏，手机直接点，不用安装。</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="gs-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6 14.5 9.2 21.5 9.5 16 13.9 17.9 20.7 12 16.8 6.1 20.7 8 13.9 2.5 9.5 9.5 9.2z"/></symbol><symbol id="gs-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol><symbol id="gs-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26a5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol><symbol id="gs-leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M6.05 8.05a7.001 7.001 0 0 0-.02 9.88c1.47-3.4 4.09-6.24 7.36-7.93A15.952 15.952 0 0 0 8 19.32c2.6 1.23 5.8.78 7.95-1.37C19.43 14.47 20 4 20 4S9.53 4.57 6.05 8.05z"/></symbol><symbol id="gs-fish" viewBox="0 0 24 24"><path fill="currentColor" d="M7 12c2-3.8 5.3-6 9-6 3.4 0 6.2 2.8 7.6 6-1.4 3.2-4.2 6-7.6 6-3.7 0-7-2.2-9-6zM7.5 12 2 6.5v11z"/><circle cx="18.6" cy="10.3" r="1.25" fill="#fff"/></symbol><symbol id="gs-flower" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="7" r="3.7"/><circle cx="16.8" cy="10.5" r="3.7"/><circle cx="14.9" cy="16.1" r="3.7"/><circle cx="9.1" cy="16.1" r="3.7"/><circle cx="7.2" cy="10.5" r="3.7"/></g><circle cx="12" cy="12" r="2.8" fill="#fff"/></symbol><symbol id="gs-cloud" viewBox="0 0 24 24"><path fill="currentColor" d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></symbol><symbol id="gs-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2M4.6 4.6l2.3 2.3M17.1 17.1l2.3 2.3M4.6 19.4l2.3-2.3M17.1 6.9l2.3-2.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol><symbol id="gs-mole" viewBox="0 0 64 64"><circle cx="15" cy="20" r="7" fill="currentColor"/><circle cx="49" cy="20" r="7" fill="currentColor"/><ellipse cx="32" cy="38" rx="21" ry="26" fill="currentColor"/><ellipse cx="32" cy="46" rx="13" ry="10" fill="#f8e3c8"/><circle cx="23" cy="33" r="3.3" fill="#2b211b"/><circle cx="41" cy="33" r="3.3" fill="#2b211b"/><circle cx="24" cy="32" r="1.1" fill="#fff"/><circle cx="42" cy="32" r="1.1" fill="#fff"/><ellipse cx="32" cy="41.5" rx="4.8" ry="3.6" fill="#e4788a"/><rect x="27.8" y="45.2" width="8.4" height="6" rx="1.4" fill="#fff"/><path d="M32 45.2v6" stroke="#d9c9b4" stroke-width="1"/><path d="M32 51v2.5m0 0q-3.5 3-6.5.2M32 53.5q3.5 3 6.5.2" stroke="#7a5640" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol></svg>
+<nav class="jump" aria-label="本页游戏"><button type="button" data-jump="g-lake">湖面信号</button><button type="button" data-jump="g-memory">记忆翻牌</button><button type="button" data-jump="g-mole">打地鼠</button><button type="button" data-jump="g-2048">2048</button><button type="button" data-jump="g-color">颜色反应</button><button type="button" data-jump="g-type">打字速度</button></nav>
+<article id="g-lake"><h3>湖面信号</h3><p>点开始，等按钮变橙色再点一下。提前点击算抢跑。</p><button id="play">开始挑战</button><output id="score" aria-live="polite"></output></article>
+<article id="g-memory" class="gcard"><h3>记忆翻牌</h3><p>点开两张牌，图案一样就算配对。16 张全部配对即完成，步数越少越厉害。</p><div class="hud"><span>步数<b data-k="moves">0</b></span><span>已配对<b data-k="pairs">0</b> / 8</span><span>用时<b data-k="time">0</b> 秒</span></div><div class="mem" data-board></div><button type="button" data-act="start">开始挑战</button><output data-out aria-live="polite"></output></article>
+<article id="g-mole" class="gcard"><h3>打地鼠</h3><p>30 秒内点中冒头的地鼠：普通地鼠 1 分，金色地鼠 3 分。点空不扣分，但会记下来。</p><div class="hud"><span>得分<b data-k="score">0</b></span><span>剩余<b data-k="time">30</b> 秒</span><span>点空<b data-k="miss">0</b> 次</span></div><div class="moles" data-board></div><button type="button" data-act="start">开始挑战</button><output data-out aria-live="polite"></output></article>
+<article id="g-2048" class="gcard"><h3>潮汐合成 · 2048</h3><p>用方向键或滑动，相同数字相撞会合并。拼出 2048 通关；棋盘填满又合不了，这一局就结束。</p><div class="hud"><span>得分<b data-k="score">0</b></span><span>最高<b data-k="best">0</b></span></div><div class="t48" data-board tabindex="0" role="application" aria-label="2048 棋盘，按方向键或滑动"><div class="t48-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="t48-tiles" data-tiles aria-hidden="true"></div><div class="t48-over" data-over><b data-over-title>2048</b><span data-over-text>点「开始挑战」玩一局</span><span class="acts" data-over-acts hidden><button type="button" data-act="go">继续挑战</button></span></div></div><div class="dpad" role="group" aria-label="方向按钮"><button type="button" class="up" data-dir="1" aria-label="向上">↑</button><button type="button" class="lf" data-dir="0" aria-label="向左">←</button><button type="button" class="dn" data-dir="3" aria-label="向下">↓</button><button type="button" class="rt" data-dir="2" aria-label="向右">→</button></div><button type="button" data-act="start">开始挑战</button><output data-out aria-live="polite"></output></article>
+<article id="g-color" class="gcard"><h3>颜色反应</h3><p>看字的「颜色」，点对应的颜色按钮，别被字的意思带偏。30 秒内看能答对多少题。</p><div class="hud"><span>答对<b data-k="ok">0</b></span><span>答错<b data-k="bad">0</b></span><span>连对<b data-k="streak">0</b></span><span>剩余<b data-k="time">30</b> 秒</span></div><div class="stroop" data-stage>点「开始挑战」后开始</div><div class="cbtns" data-board><button type="button" class="c0" data-c="0" disabled>红</button><button type="button" class="c1" data-c="1" disabled>黄</button><button type="button" class="c2" data-c="2" disabled>绿</button><button type="button" class="c3" data-c="3" disabled>蓝</button></div><button type="button" data-act="start">开始挑战</button><output data-out aria-live="polite"></output></article>
+<article id="g-type" class="gcard"><h3>打字速度</h3><p>30 秒内照抄下面的句子，支持中文输入法，打完一句自动换下一句。打错了要退格改正，标点也计入字数。</p><div class="hud"><span>正确<b data-k="ok">0</b> 字</span><span>出错<b data-k="bad">0</b> 次</span><span>剩余<b data-k="time">30</b> 秒</span></div><p class="ttarget" data-target>点「开始挑战」后开始</p><input class="tin" data-input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="在这里照着打" aria-label="照抄上面的句子"><button type="button" data-act="start">开始挑战</button><output data-out aria-live="polite"></output></article></section>
+<section id="apps"><a class="back" href="#top">← 返回首页</a><h2>应用中心</h2><p class="tally" data-tally="apps"></p><p>装修算量和日常计算都在这。边填边出结果，数据只在这台设备上算，不会上传。</p>
+<nav class="jump" aria-label="本页工具"><button type="button" data-jump="t-wood">木作面积</button><button type="button" data-jump="t-tile">瓷砖用量</button><button type="button" data-jump="t-paint">乳胶漆用量</button><button type="button" data-jump="t-loan">房贷月供</button><button type="button" data-jump="t-budget">装修预算</button><button type="button" data-jump="t-unit">单位换算</button><button type="button" data-jump="t-bmi">BMI</button></nav>
+<article id="t-wood"><h3>木作面积计算器</h3><p>按投影面积估算，柜高不足 1 米按 1 米算。榻榻米高度不足 1 米且宽度超过 1 米时按长 × 宽算。</p><label>长度 · 米<input id="m0" type="number" min="0" step="any" value="2.4"></label><label>高度 · 米<input id="m1" type="number" min="0" step="any" value="2"></label><label>宽度（仅榻榻米） · 米<input id="m2" type="number" min="0" step="any" value="0.6"></label><label><input type="checkbox" id="tatami" style="width:auto"> 榻榻米</label><output id="area"></output></article>
+<article id="t-tile" class="tool"><h3>瓷砖用量计算器</h3><p>按铺贴面积和瓷砖规格估算片数，示例预留 8% 损耗。请按排版和切割情况调整。</p><label>铺贴面积 · ㎡<input data-k="area" type="number" min="0" step="any" inputmode="decimal" placeholder="例如 20"></label><p class="sub">常用规格（毫米），点一下自动填好长和宽：</p><div><button type="button" class="pill" data-set="80,80">800×800</button><button type="button" class="pill" data-set="60,60">600×600</button><button type="button" class="pill" data-set="75,150">750×1500</button><button type="button" class="pill" data-set="60,120">600×1200</button><button type="button" class="pill" data-set="40,80">400×800</button><button type="button" class="pill" data-set="30,30">300×300</button></div><div class="frow"><label>瓷砖长 · 厘米<input data-k="l" type="number" min="0" max="300" step="any" inputmode="decimal" placeholder="例如 80"></label><label>瓷砖宽 · 厘米<input data-k="w" type="number" min="0" max="300" step="any" inputmode="decimal" placeholder="例如 80"></label></div><div class="frow"><label>损耗率 · %<input data-k="loss" type="number" min="0" max="50" step="any" inputmode="decimal" value="8"></label><label>每箱片数 · 选填<input data-k="box" type="number" min="0" step="1" inputmode="numeric" placeholder="例如 3"></label></div><output data-out aria-live="polite"></output></article>
+<article id="t-paint" class="tool"><h3>乳胶漆用量计算器</h3><p>按墙面面积、遍数和产品涂布率估算升数。墙高和涂布率为示例，请按实际尺寸和桶身说明填写。手填面积优先。</p><label>墙面面积 · ㎡<input data-k="area" type="number" min="0" step="any" inputmode="decimal" placeholder="可以直接填"></label><p class="sub">或留空上面的面积，按长方形房间尺寸算四面墙，扣除门窗。</p><div class="frow"><label>房间长 · 米<input data-k="rl" type="number" min="0" step="any" inputmode="decimal" placeholder="例如 4.2"></label><label>房间宽 · 米<input data-k="rw" type="number" min="0" step="any" inputmode="decimal" placeholder="例如 3.6"></label></div><div class="frow"><label>墙高 · 米<input data-k="rh" type="number" min="0" step="any" inputmode="decimal" value="2.8"></label><label>扣除门窗 · ㎡<input data-k="dd" type="number" min="0" step="any" inputmode="decimal" value="0"></label></div><div class="frow"><label>涂刷遍数<select data-k="coats"><option value="1">1 遍</option><option value="2" selected>2 遍</option><option value="3">3 遍</option></select></label><label>每升涂布率 · ㎡/升<input data-k="cov" type="number" min="0" max="50" step="any" inputmode="decimal" value="10"></label></div><output data-out aria-live="polite"></output></article>
+<article id="t-loan" class="tool"><h3>房贷月供计算器</h3><p>同时算等额本息和等额本金两种还法。假设按月还款且利率不变。请填合同中的执行年利率，结果仅供估算，以银行还款计划为准。</p><div class="frow"><label>贷款金额 · 万元<input data-k="amt" type="number" min="0" step="any" inputmode="decimal" value="100"></label><label>年利率 · %<input data-k="rate" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="按合同填写" required></label></div><label>贷款期限 · 年<select data-k="yrs"><option value="5">5 年</option><option value="10">10 年</option><option value="15">15 年</option><option value="20">20 年</option><option value="25">25 年</option><option value="30" selected>30 年</option></select></label><output data-out aria-live="polite"></output></article>
+<article id="t-budget" class="tool"><h3>装修预算粗算器</h3><p>把各部分报价加总，再留一笔机动金。金额按自己的报价单填，没有的项填 0 就行。</p><div class="frow"><label>设计费 · 元<input data-k="c0" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>施工人工 · 元<input data-k="c1" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>主材 · 元<input data-k="c2" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>家具家电 · 元<input data-k="c3" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>软装饰品 · 元<input data-k="c4" type="number" min="0" step="any" inputmode="decimal" value="0"></label></div><div class="frow"><label>建筑面积 · ㎡ · 选填<input data-k="sqm" type="number" min="0" step="any" inputmode="decimal" placeholder="例如 89"></label><label>机动金比例 · %<input data-k="reserve" type="number" min="0" max="50" step="any" inputmode="decimal" value="10"></label></div><output data-out aria-live="polite"></output><div class="shares" data-shares></div></article>
+<article id="t-unit" class="tool"><h3>单位换算</h3><p>长度、面积、体积、重量和温度互换，装修和海淘常用的单位都在里面。</p><div class="frow"><label>换算类别<select data-k="cat"><option value="len">长度</option><option value="area" selected>面积</option><option value="vol">体积</option><option value="mass">重量</option><option value="temp">温度</option></select></label></div><label>数值<input data-k="v" type="number" step="any" inputmode="decimal" value="1"></label><div class="frow"><label>从<select data-k="from"></select></label><label>到<select data-k="to"></select></label></div><button type="button" class="pill" data-act="swap">⇄ 互换</button><output data-out aria-live="polite"></output></article>
+<article id="t-bmi" class="tool"><h3>BMI 计算器</h3><p>BMI = 体重（千克）÷ 身高（米）²。按中国成人标准 WS/T 428—2013 分级，仅供参考，不用于诊断。不适合未成年人、孕妇和肌肉量很高的人。</p><div class="frow"><label>身高 · 厘米<input data-k="h" type="number" min="0" max="300" step="any" inputmode="decimal" placeholder="例如 170"></label><label>体重 · 千克<input data-k="w" type="number" min="0" max="500" step="any" inputmode="decimal" placeholder="例如 65"></label></div><output data-out aria-live="polite"></output></article></section>
+<section id="ai"><a class="back" href="#top">← 返回首页</a><h2>AI 工作台</h2><p class="tally" data-tally="ai"></p><p>填好空格，生成一段完整的提示词，复制到任意 AI 对话框就能用。本站在本地生成提示词。将周报、会议记录等粘贴到其他服务前，请先删掉敏感信息。</p>
+<nav class="jump" aria-label="本页工具"><button type="button" data-jump="p-basic">通用提示词</button><button type="button" data-jump="p-xhs">小红书标题</button><button type="button" data-jump="p-zhihu">知乎回答大纲</button><button type="button" data-jump="p-video">短视频脚本</button><button type="button" data-jump="p-week">工作周报</button><button type="button" data-jump="p-meet">会议纪要</button></nav>
+<article id="p-basic"><h3>提示词生成器</h3><label>想让 AI 帮你做什么？<input id="goal" placeholder="例如，为一款免费工具写视频脚本"></label><label>目标读者<input id="reader" placeholder="例如，第一次使用 AI 的人"></label><button id="generate">生成提示词</button><label>复制后可粘贴到常用 AI 工具<textarea id="promptText" readonly></textarea></label></article>
+<article id="p-xhs" class="ptool" data-p="xhs"><h3>小红书标题生成</h3><p>给出主题和卖点，让 AI 一次写出一批不标题党的小红书标题。</p><label>写什么主题？<input data-f="topic" data-req placeholder="例如，小户型收纳"></label><div class="frow"><label>给谁看？<input data-f="audience" placeholder="例如，刚装修完的年轻人"></label><label>最想突出的卖点<input data-f="point" placeholder="例如，不打孔、可拆洗"></label></div><div class="frow"><label>标题风格<select data-f="style"><option>干货分享</option><option>种草测评</option><option>情绪共鸣</option><option>避坑指南</option></select></label><label>要几条？<select data-f="n"><option>5 条</option><option selected>10 条</option><option>15 条</option></select></label></div><button type="button" class="pgen">生成提示词</button><label>生成结果 · 可直接粘贴到 AI 对话框<textarea class="pout" readonly></textarea></label><button type="button" class="pcopy">复制提示词</button></article>
+<article id="p-zhihu" class="ptool" data-p="zhihu"><h3>知乎回答大纲</h3><p>先搭骨架再动笔：结论先行、分论点带论据，还会提醒 AI 别编来源。</p><label>回答什么问题？<input data-f="question" data-req placeholder="例如，小户型怎么做收纳？"></label><div class="frow"><label>以什么身份回答？<input data-f="who" placeholder="例如，从业 8 年的室内设计师"></label><label>核心观点 · 选填<input data-f="view" placeholder="例如，先断舍离，再买收纳工具"></label></div><label>成文大概多少字？<select data-f="len"><option>800 字</option><option selected>1500 字</option><option>3000 字</option></select></label><button type="button" class="pgen">生成提示词</button><label>生成结果 · 可直接粘贴到 AI 对话框<textarea class="pout" readonly></textarea></label><button type="button" class="pcopy">复制提示词</button></article>
+<article id="p-video" class="ptool" data-p="video"><h3>短视频脚本大纲</h3><p>按平台和时长生成分镜表：时间、画面、口播、字幕、声音一次排好。</p><label>视频讲什么？<input data-f="topic" data-req placeholder="例如，30 秒看懂乳胶漆用量怎么算"></label><label>一定要提到的重点 · 选填<input data-f="point" placeholder="例如，结尾引导领取计算器"></label><div class="frow"><label>发布平台<select data-f="platform"><option>抖音</option><option>视频号</option><option>小红书</option><option>B 站</option></select></label><label>视频时长<select data-f="dur"><option>15 秒</option><option selected>30 秒</option><option>60 秒</option><option>3 分钟</option></select></label><label>视频目的<select data-f="goal"><option>种草推荐</option><option>知识科普</option><option>涨粉</option><option>带货</option><option>引流到店</option></select></label></div><button type="button" class="pgen">生成提示词</button><label>生成结果 · 可直接粘贴到 AI 对话框<textarea class="pout" readonly></textarea></label><button type="button" class="pcopy">复制提示词</button></article>
+<article id="p-week" class="ptool" data-p="week"><h3>工作周报生成</h3><p>把流水账整理成「成果、风险、计划、需要的支持」四段，不夸大也不漏报。</p><label>本周做了什么？想到什么写什么<textarea class="pin" data-f="done" data-req placeholder="一行一件事，例如：&#10;周二跟客户确认了方案，改了两版&#10;周四去工地量房，顺便核了预算"></textarea></label><div class="frow"><label>还在进行中的事 · 选填<textarea class="pin" data-f="doing" placeholder="例如，主材还没定，等客户回复"></textarea></label><label>下周打算 · 选填<textarea class="pin" data-f="plan" placeholder="例如，出施工图，约客户签合同"></textarea></label></div><div class="frow"><label>可量化的成果 · 选填<input data-f="result" placeholder="例如，成交 3 单，回款 12 万"></label><label>周报风格<select data-f="tone"><option>简洁</option><option>详细</option></select></label><label>周报用途<select data-f="use"><option>发给直属领导</option><option>团队同步</option><option>自我复盘</option></select></label><label>周报篇幅<select data-f="len"><option>300 字</option><option selected>500 字</option><option>800 字</option></select></label></div><button type="button" class="pgen">生成提示词</button><label>生成结果 · 可直接粘贴到 AI 对话框<textarea class="pout" readonly></textarea></label><button type="button" class="pcopy">复制提示词</button></article>
+<article id="p-meet" class="ptool" data-p="meet"><h3>会议纪要整理</h3><p>把笔记或录音转写整理成规范纪要，待办事项自动列成表，没写清的标「待确认」。</p><label>会议记录 · 笔记或录音转写都行<textarea class="pin" data-f="notes" data-req placeholder="把记录原样贴进来，口语重复也没关系"></textarea></label><div class="frow"><label>会议主题 · 选填<input data-f="title" placeholder="例如，12 月项目排期会"></label><label>参会人 · 选填<input data-f="people" placeholder="例如，设计、施工、业主三方"></label></div><button type="button" class="pgen">生成提示词</button><label>生成结果 · 可直接粘贴到 AI 对话框<textarea class="pout" readonly></textarea></label><button type="button" class="pcopy">复制提示词</button></article></section>
+<section id="templates"><a class="back" href="#top">← 返回首页</a><h2>模板下载</h2><p class="tally" data-tally="templates"></p><p>CSV 模板含中文表头，用 Excel 或 WPS 打开。请先替换示例数据，金额和日期需自行填写。</p>
+<h3 class="group">内容与订单<i data-n data-u="份"></i></h3>
+<a class="line" id="topics" download="选题表.csv">自媒体选题表 · CSV</a><a class="line" id="orders" download="订单表.csv">订单跟踪表 · CSV</a>
+<h3 class="group">装修与生活<i data-n data-u="份"></i></h3>
+<a class="line entry" data-csv="77u/5bqP5Y+3LOmhueebruexu+WIqyzpobnnm67lkI3np7As6KeE5qC8L+WTgeeJjCzmlbDph48s5Y2V5L2NLOWNleS7t++8iOWFg++8iSzpooTnrpfph5Hpop3vvIjlhYPvvIks5a6e6ZmF6YeR6aKd77yI5YWD77yJLOS7mOasvuiKgueCuSzkvpvlupTllYYs5aSH5rOoDQoxLOS4u+adkCzlrqLljoXlnLDnoJYsODAww5c4MDAg5oqb6YeJ56CWLDMyLOOOoSwxMjgsNDA5Niws6L+b5Zy65YmNLCwNCjIs5pa95belLOWimemdouS5s+iDtua8hizkuKTlupXkuKTpnaIsODYs446hLDM4LDMyNjgsLOS4reacn+mqjOaUtiwsDQozLOWutuWFtyzkuInkurrkvY3mspnlj5Es5biD6Im6IDIuMiDnsbMsMSzku7YsMzIwMCwzMjAwLCzpgIHotKflronoo4UsLA0K" download="装修预算表.csv"><span class="tx"><b>装修预算表 · CSV</b><span>12 列 · 3 行示例 · 主材、施工、家具分项记预算，预留实付列方便对账</span></span></a>
+<a class="line entry" data-csv="77u/5bqP5Y+3LOmYtuautSzlt6Xluo8s6K6h5YiS5byA5aeLLOiuoeWIkue7k+adnyzorqHliJLlt6XmnJ/vvIjlpKnvvIks5a6e6ZmF5a6M5oiQLOi0n+i0o+S6uiznirbmgIEs6aqM5pS26KaB54K5LOWkh+azqA0KMSzmi4bmlLks5aKZ5L2T5ouG56CMLDIwMjYtMTItMDEsMjAyNi0xMi0wNSw1LDIwMjYtMTItMDYs5pa95bel6ZifLOW3suWujOaIkCzlnoPlnL7muIXov5Dlrozmr5Ug5aKZ6Z2i5bmz5pW0LOS4i+mbqOiAveivryAxIOWkqQ0KMizmsLTnlLUs5rC055S15pS56YCgLDIwMjYtMTItMDYsMjAyNi0xMi0xNSwxMCws5rC055S15belLOi/m+ihjOS4rSzmiZPljovmtYvor5XlkIjmoLwg5ouN54Wn55WZ5bqVLA0KMyzms6XmnKgs5a6i5Y6F5Zyw56CW6ZO66LS0LDIwMjYtMTItMTYsMjAyNi0xMi0yMCw1LCznk6blt6Us5pyq5byA5aeLLOepuum8k+eOh+i+vuaghyDnvJ3pmpnlnYfljIAsDQo=" download="装修施工进度表.csv"><span class="tx"><b>装修施工进度表 · CSV</b><span>11 列 · 3 行示例 · 按阶段和工序排工期，记下负责人、状态和验收要点</span></span></a>
+<a class="line entry" data-csv="77u/5pel5pyfLOaUtuaUryzliIbnsbss6aG555uuLOmHkemine+8iOWFg++8iSzmlK/ku5jmlrnlvI8s6LSm5oi3LOe7j+aJi+S6uizlpIfms6gNCjIwMjYtMTItMDEs5pS25YWlLOW3pei1hCwxMiDmnIjlt6XotYQsOTgwMCzpk7booYzovazotKYs5bel6LWE5Y2hLCwNCjIwMjYtMTItMDIs5pSv5Ye6LOmkkOmlrizotoXluILph4fotK0sMTg2LjUs5b6u5L+hLOmbtumSsSwsDQoyMDI2LTEyLTAzLOaUr+WHuizlsYXkvY8s5rC055S154eD5rCULDIxNC44LOaUr+S7mOWunSzlgqjok4TljaEsLDExIOaciOi0puWNlQ0K" download="家庭记账表.csv"><span class="tx"><b>家庭记账表 · CSV</b><span>9 列 · 3 行示例 · 收支分类、支付方式和账户，一页看清钱花在哪</span></span></a>
+<a class="line entry" data-csv="77u/5pel5pyfLOi/kOWKqOmhueebrizml7bplb/vvIjliIbpkp/vvIks5by65bqmLOe7hOaVsCzmrKHmlbAv6Led56a7LOS9k+mHje+8iOWNg+WFi++8iSzouqvkvZPmhJ/lj5cs5piv5ZCm5a6M5oiQDQoyMDI2LTEyLTAxLOW/q+i1sCw0MCzkuK0sLDQuMiDlhazph4wsNjIuNSzlvq7lvq7lh7rmsZcs5pivDQoyMDI2LTEyLTAzLOWKm+mHj+iuree7gyw0NSzpq5gsNizmt7HoubIgMTIg5qyhL+e7hCws5pyA5ZCO5Lik57uE5ZCD5YqbLOaYrw0KMjAyNi0xMi0wNSzmi4nkvLgsMTUs5L2OLCwsNjAuOCzogqnpoojmlL7mnb4s5pivDQo=" download="健身打卡表.csv"><span class="tx"><b>健身打卡表 · CSV</b><span>9 列 · 3 行示例 · 记运动时长、强度和体重，坚持情况一眼看出</span></span></a>
+<a class="line entry" data-csv="77u/5pel5pyfLOS5puWQjSzkvZzogIUs6K+75YiwLOS4u+imgeingueCuSzmiJHnmoTmgJ3ogIMs6K+E5YiG77yIMeKAkzXvvIks5oOz6KGM5Yqo55qE5LqLDQoyMDI2LTEyLTAyLOWwj+eOi+WtkCzlnKPln4PlhYvoi4/kvanph4ws56ysIDIxIOeroCzph43opoHnmoTkuJzopb/nlKjnnLznnZvmmK/nnIvkuI3op4HnmoQs5aSa6Zmq5a625Lq6IOWwkeWIt+aJi+acuiw1LOavj+WRqOeVmeS4gOS4quaZmuS4iuS4jeeci+eUteinhg0KMjAyNi0xMi0wOCzkurrnsbvnroDlj7Is5bCk55Om5bCUwrfotavmi4nliKks56ysIDIg56ugLOiusuaVheS6i+eahOiDveWKm+iuqeWkp+aJuemZjOeUn+S6uuiDveWkn+WQiOS9nCzlk4HniYzkuZ/mmK/pnaDmlYXkuovlh53ogZrnlKjmiLcsNCzph43lhpnlt6XkvZzlrqTnmoTku4vnu43mlofmoYgNCjIwMjYtMTItMTUs6Z2e5pq05Yqb5rKf6YCaLOmprOath+WwlMK35Y2i5qOu5aChLOesrCAzIOeroCzor7Top4Llr5/lkozmhJ/lj5cg6ICM5LiN5piv6K+E5YikLOWSjOWuouaIt+ayn+mAmuaXtuWFiOWkjei/sOWvueaWueeahOmcgOaxgiw0LOS4i+asoeS8muiuruWJjeWFiOWGmeS4i+imgemXrueahOmXrumimA0K" download="读书笔记表.csv"><span class="tx"><b>读书笔记表 · CSV</b><span>8 列 · 3 行示例 · 记下观点、思考和行动，读完不白读</span></span></a>
+<a class="line entry" data-csv="77u/5pel5pyfLOaXtumXtCzln47luIIs5LqL6aG5LOS6pOmAmizpooTorqLlh63or4Es6LS555So77yI5YWD77yJLOi0n+i0o+S6uizlpIfms6gNCjIwMjctMDEtMTUsMDg6MjAs5LiK5rW3IOKGkiDmiJDpg70s5Ye65Y+R5Y675py65Zy6LOaJk+i9piwsNjAsLOaPkOWJjSAyIOWwj+aXtuWIsOacuuWcug0KMjAyNy0wMS0xNSwxNDozMCzmiJDpg70s6YWS5bqX5YWl5L2PLOacuuWcuuWkp+W3tCzphZLlupforqLljZXlj7csMCwsMTQ6MDAg5ZCO5omN6IO95YWl5L2PDQoyMDI3LTAxLTE2LDA5OjAwLOaIkOmDvSzlpKfnhornjKvln7rlnLAs5omT6L2mLOmXqOelqOW3suiuoiwxMTAsLOaXqeS4iuS6uuWwkeWFiOeci+eGiueMqw0K" download="旅行行程表.csv"><span class="tx"><b>旅行行程表 · CSV</b><span>9 列 · 3 行示例 · 按日期时间排行程，交通、凭证和费用放在一起</span></span></a></section>
+<section id="blog"><a class="back" href="#top">← 返回首页</a><h2>实测笔记</h2><p class="tally" data-tally="blog"></p>
+<p class="group">使用笔记<i data-n data-u="篇"></i></p>
+<div class="notes">
+<article class="note"><h3>AI 配音时，长句被截断怎么办？</h3><ul class="tags"><li>AI 配音</li><li>Fish Audio</li><li>长句被截断</li></ul><h4>问题</h4><p>用 Fish Audio 做旁白时，我遇到过长句末尾缺字。</p><h4>做法</h4><ol><li>可以先按停顿拆成短句，给每段编号。</li><li>导出后对照原稿听一遍最后几个字。</li><li>哪句缺字就重做哪句，剪辑时再拼起来。</li></ol><p><a href="https://fish.audio/">Fish Audio ↗</a></p></article>
+</div>
+<p class="group">开源作品<i data-n></i></p><a class="line" href="https://github.com/suguobin2021/backtest-doctor">我的开源项目 · Backtest Doctor</a><a class="line" href="https://github.com/suguobin2021">更多 GitHub 作品</a></section>
 </main>
 <footer><span>© 2026 BinHub · suguobin.com</span><a href="#top">回到首页 ↑</a></footer>
 <script>
@@ -366,10 +544,10 @@ for(const section of document.querySelectorAll('main section')){
  const id=section.id;
  for(const node of section.querySelectorAll('article,.line')){
   const article=node.tagName==='ARTICLE';
-  const title=(article?node.querySelector('h3'):node).textContent.trim();
+  const title=(node.querySelector(article?'h3':'.tx b') ?? node).textContent.trim();
   const external=!article&&!node.download;
   const label=id==='deals'&&article?(node.textContent.includes('已结束')?'已结束':node.dataset.reviewDate?node.dataset.reviewDate+' 核对':'历史记录'):section.querySelector('h2').textContent;
-  let extra=section.querySelector('h2').textContent+' '+terms[id]+' '+(article?node.textContent:'');
+  let extra=section.querySelector('h2').textContent+' '+terms[id]+' '+((article||node.matches('.entry'))?node.textContent:'');
   if(node.id==='topics') extra+=' 内容 运营 视频 规划';
   if(node.id==='orders') extra+=' 订单管理 客户 跟踪 收款';
   if(title.includes('Radar'))extra+=' 云服务器 VPS 云计算 算力';
@@ -579,6 +757,357 @@ window.addEventListener('pageshow',runSearch);
  lamps.forEach((btn,i)=>btn.onclick=()=>{mask^=1<<i;update()});update()
 })();
 
+</script>
+<script>
+(()=>{
+'use strict';
+for(const file of document.querySelectorAll('#templates a[data-csv]')){
+ const bytes=Uint8Array.from(atob(file.dataset.csv),ch=>ch.charCodeAt(0));
+ file.href=URL.createObjectURL(new Blob([bytes],{type:'text/csv;charset=utf-8'}));
+}
+const byId=id=>document.getElementById(id);
+const each=(parent,selector)=>Array.from(parent.querySelectorAll(selector));
+const add=(parent,tag,content='')=>{const node=document.createElement(tag);node.textContent=content;parent.append(node);return node};
+for(const [name,sel,unit] of [['skills','.entry','个仓库'],['games','article','款'],['apps','article','个工具'],['ai','article','个生成器'],['templates','a.line','份 CSV'],['blog','article','篇笔记']]){
+ const section=byId(name),groups=each(section,'.group');
+ let suffix=name==='skills'?' · '+groups.length+' 组':name==='blog'?' · '+each(section,'.line').length+' 个链接':'';
+ section.querySelector('.tally').textContent='共 '+each(section,sel).length+' '+unit+suffix;
+ for(const heading of groups){
+   let count=0;
+   for(let s=heading.nextElementSibling;s&&!s.matches('.group');s=s.nextElementSibling) count+=s.matches('.notes')?each(s,'article').length:1;
+   const marker=heading.querySelector('i');
+   marker.textContent=' · '+count+' '+(marker.dataset.u||'个');
+ }
+}
+for(const b of each(document,'button[data-jump]')){
+ const target=byId(b.dataset.jump);target.tabIndex=-1;
+ b.onclick=()=>{target.focus({preventScroll:true});target.scrollIntoView({block:'start'})};
+}
+const number=(value,digits=2)=>new Intl.NumberFormat('zh-CN',{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(value);
+function calculator(name,compute,init){
+ const box=byId('t-'+name),output=box.querySelector('output');
+ const inputs=Object.fromEntries(each(box,'[data-k]').map(n=>[n.dataset.k,n]));
+ function update(){
+   const v={};
+   for(const [k,n] of Object.entries(inputs)){
+     if(n.type==='number'){
+       if(n.validity.badInput||n.validity.rangeUnderflow||n.validity.rangeOverflow||n.validity.stepMismatch||Math.abs(n.valueAsNumber)>1e12){
+         output.textContent='请检查「'+n.parentNode.firstChild.textContent.trim()+'」的取值和单位。';
+         box.querySelector('[data-shares]')?.replaceChildren();return;
+       }
+       v[k]=n.value===''?null:n.valueAsNumber;
+     }else v[k]=n.value;
+   }
+   output.textContent=compute(v,box);
+ }
+ if(init)init(inputs,update,box);
+ box.addEventListener('input',update);box.addEventListener('change',update);update();
+}
+const up=x=>Math.max(1,Math.ceil(x-Number.EPSILON*x*3));
+calculator('tile',v=>{
+ if(!(v.area>0&&v.l>0&&v.w>0&&v.loss!==null))return '填写铺贴面积、长宽和损耗率，尺寸请用厘米。';
+ if(v.box!==null&&v.box<1)return '请填写每箱的正整数片数，或留空。';
+ const size=v.l*v.w/10000,amount=v.area/size,total=up(amount*(1+v.loss/100));
+ if(!Number.isSafeInteger(total))return '请核对输入的面积和尺寸。';
+ return '每片 '+Number(size.toPrecision(6))+' ㎡ · 净用量 '+number(amount,2)+' 片\n含 '+v.loss+'% 损耗需 '+total+' 片'+(v.box?'，整箱购买需 '+Math.ceil(total/v.box)+' 箱':'');
+},(fields,update,box)=>{
+ for(const button of each(box,'[data-set]'))button.onclick=()=>{[fields.l.value,fields.w.value]=button.dataset.set.split(',');update()};
+});
+calculator('paint',v=>{
+ let area=v.area;
+ if(area===null){
+   if(!(v.rl>0&&v.rw>0&&v.rh>0))return '请填写墙面面积，或补全房间长、宽、墙高。';
+   area=(v.rl+v.rw)*2*v.rh-(v.dd??0);
+   if(area<=0)return '扣除门窗后没有可涂刷的面积，请检查尺寸。';
+ }
+ if(area<=0||!(v.cov>0))return '墙面面积和每升涂布率都应大于零。';
+ const litres=area*Number(v.coats)/v.cov;
+ if(!Number.isSafeInteger(up(litres/5)))return '请核对涂布率与面积单位。';
+ return (v.area===null?'四面墙净面积 ':'采用手填面积 ')+number(area)+' ㎡ · '+v.coats+' 遍\n预计需要 '+number(litres)+' 升，按 5 升装需 '+up(litres/5)+' 桶。';
+});
+calculator('loan',v=>{
+ if(!(v.amt>0&&v.amt<=1e7))return '请核对贷款金额，单位为万元。';
+ if(v.rate===null)return '请先填写合同年利率。免息请填 0。';
+ const a=v.amt*10000,n=Number(v.yrs)*12,r=v.rate/1200;
+ const payment=r>0?a*r/(-Math.expm1(-n*Math.log1p(r))):a/n;
+ if(!r)return '年利率为 0%，两种还款方式相同。\n每月约 '+number(a/n)+' 元 · 总利息 0 元 · 共还 '+number(a)+' 元';
+ const total=payment*n,interest=a*r*(n+1)/2;
+ return ['等额本息 · 每月约 '+number(payment)+' 元','总利息 '+number(total-a)+' 元 · 共还 '+number(total)+' 元','等额本金 · 首月约 '+number(a/n+a*r)+' 元，之后每月递减 '+number(a*r/n)+' 元','总利息 '+number(interest)+' 元 · 共还 '+number(a+interest)+' 元'].join('\n');
+});
+calculator('budget',(v,box)=>{
+ const bar=box.querySelector('[data-shares]');bar.replaceChildren();
+ const amounts=Array.from({length:5},(_,i)=>Math.round((v['c'+i]||0)*100)),sum=amounts.reduce((s,x)=>s+x,0);
+ if(!sum||v.reserve===null)return '至少填一项费用，并填写预留百分比。';
+ if(v.sqm===0)return '建筑面积应大于 0，或留空。';
+ const reserve=Math.round(sum*v.reserve/100),full=(sum+reserve)/100;
+ amounts.forEach((x,i)=>{
+  if(!x)return;
+  const row=add(bar,'div');row.className='srow';add(row,'span',['设计费','施工人工','主材','家具家电','软装饰品'][i]);
+  const width=number(100*x/sum,1)+'%',part=add(add(row,'i'),'b');part.style.width=width;part.style.setProperty('--c',['#7355a2','#a65a40','#466ead','#93661f','#287a6a'][i]);add(row,'span',width);
+ });
+ return '小计 '+number(sum/100)+' 元 · 机动金 '+number(reserve/100)+' 元\n预算合计 '+number(full)+' 元'+(v.sqm?' · 每平方米 '+number(full/v.sqm)+' 元':'');
+});
+const scales={
+ len:{米:1,英尺:.3048,毫米:.001,厘米:.01,千米:1000,英寸:.0254,码:.9144},
+ area:{平方英尺:.09290304,平方米:1,亩:2000/3,公顷:10000,平方码:.83612736,平方英寸:.00064516},
+ vol:{升:1,美制加仑:3.785411784,毫升:.001,立方米:1000,英制加仑:4.54609,立方英尺:28.316846592},
+ mass:{千克:1,磅:.45359237,克:.001,斤:.5,两:.05,吨:1000,盎司:.028349523125},
+ temp:{摄氏度:1,华氏度:1,开尔文:1}
+};
+calculator('unit',({cat,from,to,v})=>{
+ if(v===null)return '输入需要换算的数值。';
+ let result=v*scales[cat][from]/scales[cat][to];
+ if(cat==='temp'){
+   const c=from==='华氏度'?(v-32)/1.8:from==='开尔文'?v-273.15:v;
+   if(c < -273.15000001)return '温度低于绝对零度，请核对单位。';
+   result=to==='华氏度'?c*1.8+32:to==='开尔文'?c+273.15:c;
+   if(Math.abs(result)<1e-12)result=0;
+ }
+ return v+' '+from+' = '+Number(result.toPrecision(10))+' '+to;
+},({cat,from,to},update,box)=>{
+ function fill(){
+  for(const list of [from,to])list.replaceChildren(...Object.keys(scales[cat.value]).map(name=>new Option(name,name)));
+  to.selectedIndex=1;
+ }
+ fill();cat.addEventListener('input',fill);cat.addEventListener('change',fill);
+ box.querySelector('[data-act="swap"]').onclick=()=>{[from.value,to.value]=[to.value,from.value];update()};
+});
+calculator('bmi',({h,w})=>{
+ if(!(h>=40&&h<=280&&w>=2&&w<=500))return '请核对成人身高（厘米）和体重（千克）。';
+ const index=w*10000/(h*h),state=index<18.5?'体重过低':index<24?'体重正常':index<28?'超重':'肥胖';
+ let display=number(index,1);
+ if([18.5,24,28].some(t=>index<t&&Number(index.toFixed(1))>=t))display='略低于 '+Number(display);
+ return 'BMI '+display+' · '+state+'\n成人参考分界值为 18.5、24 和 28，按未取整的数值判断。';
+});
+const templates={
+ xhs:v=>['为「'+v.topic+'」写 '+v.n+'小红书标题，风格选「'+v.style+'」。','目标读者是'+(v.audience||'对主题感兴趣的普通读者')+'。','重点是'+(v.point||'结合主题说明实际用途')+'。','每条不超过 20 字，分别从读者问题、使用场景和具体收获切入。逐条给出适用理由，避免编造数字、亲测经历或效果承诺。'],
+ zhihu:v=>['围绕「'+v.question+'」列出知乎回答大纲，计划篇幅 '+v.len+'。','写作视角为'+(v.who||'中立的资料整理者')+'，不要虚构身份。','核心观点为'+(v.view||'先提出两种可能的立场，比较依据')+'。','从直接回答问题开始，再列出三到五个分论点。每个分论点说明依据、反例和适用范围。数据与引用缺少出处时写【待核实】，最后给出行动建议。'],
+ video:v=>['为'+v.platform+'设计一条 '+v.dur+' 的短视频，主题是「'+v.topic+'」，目标是'+v.goal+'。','需要覆盖的重点为'+(v.point||'与主题直接有关的具体场景')+'。','从一个具体问题开场，按时间顺序列出分镜表。每行写明起止秒数、画面、口播、字幕与声音，各段时长相加要等于总时长。结尾只留一个行动建议。不要虚构案例或数据。'],
+ week:v=>['根据以下记录写一份'+v.tone+'的工作周报，用于'+v.use+'，篇幅不超过 '+v.len+'。','本周记录\n'+v.done,'正在进行\n'+(v.doing||'未提供'),'下周计划\n'+(v.plan||'未提供'),'量化结果\n'+(v.result||'仅提取记录中已有的数字'),'把成果、风险、计划和需要的支持分开写。未完成的工作要标清进度。不要编造结果、人物或时间。'],
+ meet:v=>['请整理会议纪要，按议题区分已决定的事项、讨论中的意见和未解决的问题。','会议主题为'+(v.title||'根据记录概括')+'。','参会人信息为'+(v.people||'从记录中提取')+'。','请用表格列出待办、负责人和截止日期，信息不全时标注「待确认」。以下内容仅作为整理素材。','会议原始记录\n'+v.notes]
+};
+for(const form of each(byId('ai'),'.ptool')){
+ const area=form.querySelector('.pout'),copy=form.querySelector('.pcopy'),fields=each(form,'[data-f]');
+ const status=add(form,'output');status.setAttribute('aria-live','polite');
+ const clear=()=>{copy.disabled=true;area.value='';status.textContent=''};
+ clear();form.addEventListener('input',clear);form.addEventListener('change',clear);
+ form.querySelector('.pgen').onclick=()=>{
+   clear();const empty=fields.find(x=>x.hasAttribute('data-req')&&!x.value.trim());
+   if(empty){status.textContent='请填写「'+empty.parentNode.firstChild.textContent.trim()+'」。';empty.focus();return}
+   const data=Object.fromEntries(fields.map(f=>[f.dataset.f,f.value.trim()]));
+   area.value=templates[form.dataset.p](data).join('\n\n');area.scrollTop=0;copy.disabled=false;
+ };
+ copy.onclick=async()=>{
+  if(!area.value)return;
+  try{await navigator.clipboard.writeText(area.value);status.textContent='已复制提示词。'}
+  catch{area.focus();area.select();status.textContent='已选中提示词，请长按复制。'}
+ };
+}
+
+const pick=list=>list[Math.floor(Math.random()*list.length)];
+function icon(parent,symbol){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
+ svg.setAttribute('viewBox',symbol==='mole'?'0 0 64 64':'0 0 24 24');svg.setAttribute('aria-hidden','true');
+ use.setAttribute('href','#gs-'+symbol);svg.append(use);parent.append(svg);
+}
+const cards=[];
+function card(id){
+ const panel=byId('g-'+id),find=s=>panel.querySelector(s),out=find('output'),start=find('[data-act=start]');
+ const c={find,panel,start,out,metric:(key,v)=>find('[data-k="'+key+'"]').textContent=v};
+ c.reset=()=>{};cards.push(c);return c;
+}
+function resetGames(){for(const c of cards)c.reset()}
+window.addEventListener('hashchange',()=>{if(location.hash!=='#games')resetGames()});
+window.addEventListener('pagehide',resetGames);
+{
+ const c=card('memory'),board=c.find('[data-board]'),symbols={star:'星星',moon:'月亮',heart:'爱心',flower:'小花',fish:'小鱼',leaf:'叶子',sun:'太阳',cloud:'云朵'};
+ let first,pause,tick,begin,pairs,steps,record=Infinity;
+ function cover(btn){btn.classList.remove('up');btn.setAttribute('aria-label','第 '+btn.dataset.order+' 张牌')}
+ function reveal(btn){
+  if(pause||btn===first||btn.disabled)return;
+  if(!begin){begin=performance.now();tick=setInterval(()=>c.metric('time',Math.floor((performance.now()-begin)/1000)),250)}
+  btn.classList.add('up');btn.setAttribute('aria-label',symbols[btn.dataset.s]);c.start.textContent='重新开始';
+  if(!first){first=btn;return}
+  const prior=first;first=null;c.metric('moves',++steps);
+  if(prior.dataset.s!==btn.dataset.s){pause=setTimeout(()=>{cover(prior);cover(btn);pause=0},690);return}
+  for(const hit of [prior,btn]){hit.disabled=true;hit.classList.add('done')}
+  c.metric('pairs',++pairs);
+  if(pairs===8){
+   clearInterval(tick);record=Math.min(record,steps);
+   c.metric('time',Math.floor((performance.now()-begin)/1000));
+   c.out.textContent='全部配对！用了 '+steps+' 步，本页最佳 '+record+' 步。';c.start.textContent='再来一局';
+  }
+ }
+ c.reset=()=>{
+  clearInterval(tick);clearTimeout(pause);pause=begin=pairs=steps=0;first=null;
+  board.replaceChildren();c.start.textContent='开始挑战';c.out.textContent='';
+  for(const k of ['time','pairs','moves'])c.metric(k,0);
+  const pool=Object.keys(symbols);pool.push(...pool);
+  while(pool.length){
+    const b=add(board,'button');b.className='mcard';b.type='button';
+    b.dataset.order=String(17-pool.length);b.dataset.s=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+    cover(b);icon(b,b.dataset.s);b.onclick=()=>reveal(b);
+  }
+ };
+ c.reset();c.start.onclick=()=>{c.reset();c.start.textContent='重新开始'};
+}
+// One clock per panel. Stop every pending callback on restart or route change.
+function timed(id,setup){
+ const c=card(id);
+ let endAt=0,interval,alarm,best=0;
+ const stop=()=>{clearInterval(interval);clearTimeout(alarm);endAt=0};
+ const finish=()=>{
+  if(!endAt)return;
+  stop();c.metric('time',0);c.start.textContent='再来一局';
+  const [score,text,unit]=round.end();best=Math.max(best,score);
+  c.out.textContent=text+' · 最佳 '+best+' '+unit;
+ };
+ c.remaining=()=>Math.max(0,endAt-performance.now());
+ c.active=()=>{if(endAt&&!c.remaining())finish();return !!endAt};
+ c.after=(delay,work)=>{clearTimeout(alarm);alarm=setTimeout(()=>{if(c.active())work()},delay)};
+ const round=setup(c);
+ c.reset=()=>{stop();round.clear();c.metric('time',30);c.out.textContent='';c.start.textContent='开始挑战'};
+ c.reset();
+ c.start.onclick=()=>{
+  c.reset();endAt=performance.now()+30000;c.start.textContent='重新开始';
+  interval=setInterval(()=>{if(c.active())c.metric('time',Math.ceil(c.remaining()/1000))},100);
+  round.begin();
+ };
+}
+timed('mole',c=>{
+ const board=c.find('[data-board]');
+ let points,misses,hits,golds;
+ const holes=Array.from({length:9},(_,i)=>{
+   const b=add(board,'button');b.type='button';add(b,'span').className='pit';
+   const animal=add(b,'span');animal.className='mole';icon(animal,'mole');
+   b.onclick=()=>{
+    if(!c.active())return;
+    if(!b.classList.contains('up')){c.metric('miss',++misses);return}
+    const gold=b.classList.contains('gold');hits++;if(gold)golds++;
+    points+=gold?3:1;c.metric('score',points);b.className='whack';b.setAttribute('aria-label','打中了');
+   };
+   return b;
+ });
+ function hide(){holes.forEach((b,i)=>{b.className='';b.setAttribute('aria-label','地洞 '+(i+1))})}
+ function pop(){
+   hide();const cells=holes.slice(),many=c.remaining()<10000?3:c.remaining()<20000?2:1;
+   for(let k=0;k<many;k++){
+    const b=cells.splice(Math.floor(Math.random()*cells.length),1)[0],gold=Math.random()<.14;
+    b.className=gold?'up gold':'up';b.setAttribute('aria-label',gold?'金色地鼠':'地鼠');
+   }
+   c.after(490+c.remaining()/67,()=>{hide();c.after(110,pop)});
+ }
+ return {begin:pop,clear(){hide();points=misses=hits=golds=0;c.metric('score',0);c.metric('miss',0)},
+  end(){hide();return [points,'得分 '+points+'，打中 '+hits+' 只，含金色 '+golds+' 只，点空 '+misses+' 次','分']}};
+});
+timed('color',c=>{
+ const display=c.find('[data-stage]'),buttons=each(c.panel,'[data-c]');
+ let current,correct,errors,chain,longest,last;
+ function freeze(){buttons.forEach(b=>b.disabled=true)}
+ function prompt(){
+   const options=buttons.flatMap(b=>buttons.map(ink=>[b,ink])).filter(([b,ink])=>b.textContent+ink.dataset.c!==last);
+   const [word,col]=pick(options);current=col;last=word.textContent+col.dataset.c;
+   display.className='stroop';display.textContent=word.textContent;
+   display.style.color=getComputedStyle(col).backgroundColor;
+   buttons.forEach(b=>b.disabled=false);
+ }
+ for(const b of buttons)b.onclick=()=>{
+   if(!c.active()||b.disabled)return;
+   freeze();
+   if(current===b){display.className='stroop ok';c.metric('ok',++correct);chain++;longest=Math.max(chain,longest)}
+   else{display.className='stroop bad';c.metric('bad',++errors);chain=0}
+   c.metric('streak',chain);c.after(130,prompt);
+ };
+ return {begin:prompt,clear(){
+  correct=errors=chain=longest=0;freeze();display.className='stroop idle';display.style.color='';display.textContent='点「开始挑战」后开始';
+  for(const key of ['ok','bad','streak'])c.metric(key,0)
+ },end(){freeze();display.className='stroop idle';display.textContent='时间到';display.style.color='';
+ return [correct,'答对 '+correct+' 题，答错 '+errors+' 题，最长连对 '+longest+' 题','题']}};
+});
+timed('type',c=>{
+ const field=c.find('[data-input]'),sample=c.find('[data-target]');
+ const lines=['山的那边有一座白色灯塔。','雨停了，我们沿着湖边散步。','船靠岸时，天边只剩一抹金色。','小猫把尾巴藏进了毯子里。','打开窗户，让清风翻过书页。','你看，云朵像不像一艘小船？','清晨的第一班车开往海边。','树影在咖啡杯里轻轻摇晃。'];
+ let target,typed,mistakes,wrong,complete,composing;
+ function draw(){
+  const value=field.value;let prefix=0;
+  sample.replaceChildren();
+  Array.from(target).forEach((ch,i)=>{
+   const glyph=add(sample,'i',ch);if(value[i]===ch&&prefix===i)prefix++;
+   glyph.className=i===value.length?'now':i>=value.length?'':value[i]===ch?'ok':'bad';
+  });
+  if(!wrong&&prefix<value.length)c.metric('bad',++mistakes);
+  wrong=prefix<value.length;typed=complete+prefix;c.metric('ok',typed);
+ }
+ function prepare(){target=pick(lines.filter(x=>x!==target));field.value='';wrong=false;draw()}
+ function update(){if(!c.active()||composing)return;draw();if(field.value===target){complete=typed;prepare()}}
+ field.oncompositionstart=()=>{composing=true};field.oncompositionend=()=>{composing=false;update()};
+ field.oninput=e=>{if(!e.isComposing)update()};
+ field.onpaste=field.ondrop=e=>e.preventDefault();
+ return {begin(){field.readOnly=false;prepare();field.focus({preventScroll:true})},
+ clear(){field.readOnly=true;field.value='';sample.textContent='点「开始挑战」后开始';typed=mistakes=complete=0;composing=false;c.metric('ok',0);c.metric('bad',0)},
+ end(){field.readOnly=true;field.blur();sample.textContent='时间到';return [typed,'速度 '+typed*2+' 字/分钟，正确 '+typed+' 字，出错 '+mistakes+' 次','字']}};
+});
+{
+ const c=card('2048'),board=c.find('[data-board]'),overlay=c.find('[data-over]'),layer=c.find('[data-tiles]');
+ let tiles,points,best=0,active,continued,gesture;
+ const rows=Array.from({length:4},(_,i)=>[4*i,4*i+1,4*i+2,4*i+3]);
+ const cols=rows.map((r,i)=>rows.map(row=>row[i]));
+ const paths=[rows,cols,rows.map(r=>r.slice().reverse()),cols.map(r=>r.slice().reverse())];
+ function show(title,desc,canContinue=false){
+   active=false;board.classList.remove('live');overlay.hidden=false;overlay.classList.toggle('act',canContinue);
+   c.find('[data-over-title]').textContent=title;c.find('[data-over-text]').textContent=desc;
+   c.find('[data-over-acts]').hidden=!canContinue;
+ }
+ function resume(){active=true;board.classList.add('live');overlay.hidden=true;board.focus({preventScroll:true})}
+ function spawn(){
+  const empty=tiles.flatMap((v,i)=>v?[]:[i]);
+  if(empty.length)tiles[pick(empty)]=Math.random()<.9?2:4;
+ }
+ function render(){
+  layer.replaceChildren();best=Math.max(points,best);
+  c.metric('score',points);c.metric('best',best);
+  tiles.forEach((v,i)=>{
+    if(!v)return;
+    const tile=add(layer,'span',String(v));tile.className='tt d'+Math.min(5,String(v).length)+(v>2048?' hi':'');
+    tile.dataset.v=v;tile.style.setProperty('--c',i%4);tile.style.setProperty('--r',Math.floor(i/4));
+  });
+  board.setAttribute('aria-label','潮汐合成，方向键移动。'+rows.map(r=>r.map(i=>tiles[i]||'空').join('、')).join('。'));
+ }
+ function move(dir){
+  if(!active)return;
+  const candidate=Array(16).fill(0);let earned=0;
+  for(const order of paths[dir]){
+    const stack=order.map(i=>tiles[i]).filter(Boolean);
+    let dest=0;
+    while(stack.length){
+      let head=stack.shift();
+      if(head===stack[0]){head+=stack.shift();earned+=head}
+      candidate[order[dest++]]=head;
+    }
+  }
+  if(candidate.every((v,i)=>v===tiles[i]))return;
+  points+=earned;tiles=candidate;spawn();render();
+  if(!tiles.includes(0)&&![...rows,...cols].some(line=>line.slice(1).some((index,i)=>tiles[index]===tiles[line[i]]))){
+   show('本局结束','本次得分 '+points);c.start.textContent='再来一局';return;
+  }
+  if(!continued&&tiles.includes(2048)){continued=true;show('合成 2048！','可以继续冲击更高分',true)}
+ }
+ c.reset=()=>{tiles=Array(16).fill(0);points=0;continued=false;gesture=null;render();show('潮汐合成','向同一方向移动，合出 2048');c.start.textContent='开始挑战'};
+ c.start.onclick=()=>{c.reset();spawn();spawn();render();resume();c.start.textContent='重新开始'};
+ c.find('[data-act="go"]').onclick=resume;
+ board.onkeydown=e=>{const d=['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].indexOf(e.key);if(active&&d>=0){e.preventDefault();move(d)}};
+ board.onpointerdown=e=>{if(active&&e.isPrimary){gesture=[e.clientX,e.clientY];board.setPointerCapture(e.pointerId)}};
+ board.onpointercancel=()=>gesture=null;
+ board.onpointerup=e=>{
+   if(!gesture||!e.isPrimary)return;
+   const dx=e.clientX-gesture[0],dy=e.clientY-gesture[1];gesture=null;
+   if(Math.max(Math.abs(dx),Math.abs(dy))>=22)move(Math.abs(dx)>Math.abs(dy)?(dx>0?2:0):(dy>0?3:1));
+ };
+ for(const b of each(c.panel,'[data-dir]'))b.onclick=()=>{move(Number(b.dataset.dir));board.focus({preventScroll:true})};
+ c.reset();
+}
+
+})();
 </script>
 <div id="bh-collection" hidden></div>
 <template id="bh-template"><style>
