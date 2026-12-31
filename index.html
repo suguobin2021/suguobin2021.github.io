@@ -909,6 +909,13 @@ body>.mast #navList{--navy:#17275c}
 #artboard .sky,.captain span i{backface-visibility:hidden}
 #artboard .sky{transition-timing-function:ease-in-out}
 @media(max-width:760px){#glassSpot .gallery button:focus-visible,.pauseSky:focus-visible{outline-color:#ffe280}}
+</style><style>
+.gtitle>span{font-size:14px;color:#506682}.growthLinks{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.growthLinks a{display:flex;flex-direction:column;justify-content:center;padding:25px 22% 25px 5%;position:relative;background:linear-gradient(115deg,#fff3be,#e5f5d0);color:#165c44;border:1px solid #dfebc4;border-radius:18px;min-height:115px}
+.growthLinks a+a{background:linear-gradient(125deg,#daefff,#e2e7ff);color:#254491;border-color:#d0e0fa}
+.growthLinks b{font-size:21px}.growthLinks span{font-size:14px;line-height:1.65;margin-top:3px}.growthLinks a:after{content:"→";position:absolute;right:6%;background:#ffffffb8;width:41px;height:41px;display:grid;place-items:center;border-radius:50%;font-size:23px;transition:transform .25s}.growthLinks a:hover:after{transform:translateX(3px)}
+@media(max-width:760px){.growthLinks{gap:10px}.growthLinks a{padding:14px 11px 48px;min-height:113px}.growthLinks b{font-size:clamp(15px,4.15vw,20px)}.growthLinks span{font-size:12px}.growthLinks a:after{left:11px;bottom:10px;width:29px;height:29px;font-size:18px}}
+#navList{max-height:78dvh;overflow:auto}
 </style></head>
 <body id="top"><header class="mast">
 <a class="logo" href="#top" aria-label="BinHub 首页"><svg class="mark" aria-hidden="true" viewBox="0 0 48 48" fill="none"><circle cx="34.4" cy="11" r="6.2" fill="#f16429"/><path d="M22 3 5 31Q12 28 21 31L24 3Z" fill="#133752"/><path d="M27 12 42 31Q36 28 26 31Z" fill="#ee5322"/><path d="M2 33Q22 36 46 32L38 41Q31 39 25 42Q22 43 17 41L9 41Z" fill="#133752"/><path d="M4 45 Q10 41 16 44 T28 44T43 44" stroke="#19658b" stroke-width="2.3" stroke-linecap="round"/></svg>BinHub</a>
@@ -917,7 +924,7 @@ body>.mast #navList{--navy:#17275c}
 <a href="#041" id="surprise" title="从小小世界随机打开一项活动"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h2c7 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-4M14 9q2-3 5-3h2m-3-3 3 3-3 3"/></svg>随便逛逛</a>
 <button id="navToggle" type="button" aria-label="展开全部栏目" aria-expanded="false" aria-controls="navList"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div>
-<nav id="navList" aria-label="全部栏目" hidden><a href="#top">首页</a><a href="#library">小小世界</a><a href="#deals">羊毛速递</a><a href="#skills">GitHub Skills</a><a href="https://tools.suguobin.com/">在线工具箱</a><a href="#games">个人游戏</a><a href="#apps">应用中心</a><a href="#ai">AI 工作台</a><a href="#templates">模板下载</a><a href="#blog">实测笔记</a><a href="/radar/">免费额度雷达</a><a href="https://github.com/suguobin2021">GitHub 主页</a></nav>
+<nav id="navList" aria-label="全部栏目" hidden><a href="/kindergarten/">幼儿园游戏屋</a><a href="/school-ready/">幼小衔接站</a><a href="#top">首页</a><a href="#library">小小世界</a><a href="#deals">羊毛速递</a><a href="#skills">GitHub Skills</a><a href="https://tools.suguobin.com/">在线工具箱</a><a href="#games">个人游戏</a><a href="#apps">应用中心</a><a href="#ai">AI 工作台</a><a href="#templates">模板下载</a><a href="#blog">实测笔记</a><a href="/radar/">免费额度雷达</a><a href="https://github.com/suguobin2021">GitHub 主页</a></nav>
 </header>
 <main><div class="home" data-drawn>
 <div class="bay"><div id="artboard" aria-hidden="true"><div class="sky"></div><div class="cumulus"></div><div class="wave"></div><div class="weather" aria-hidden="true"><i></i><i></i><i></i></div><div class="shoot"></div><div class="shoot later"></div><div class="glint"><i style="--x:5%;--y:29%;--d:-0.00s"></i><i style="--x:10%;--y:55%;--d:-0.61s"></i><i style="--x:20%;--y:89%;--d:-1.22s"></i><i style="--x:44%;--y:46%;--d:-1.83s"></i><i style="--x:65%;--y:59%;--d:-2.44s"></i><i style="--x:85%;--y:10%;--d:-3.05s"></i><i style="--x:94%;--y:61%;--d:-3.66s"></i></div></div><div id="glassSpot"></div><div id="floatSpot"></div>
@@ -935,7 +942,8 @@ body>.mast #navList{--navy:#17275c}
 </div></div></div>
 <div class="measure overview">
 <div id="dock"><div class="dockHead"><h2><span class="pin"></span>快捷入口</h2></div><div class="launchers"><div class="tile c0"><div class="tileBody"><a href="/radar/"><b>额度雷达</b><small>AI 与云资源</small><span class="object"></span><i>→</i></a></div></div><div class="tile c1"><div class="tileBody"><a href="#skills"><b>GitHub Skills</b><small>开源技能精选</small><span class="object"></span><i>→</i></a></div></div><div class="tile c2"><div class="tileBody"><a href="https://tools.suguobin.com/"><b>在线工具箱</b><small>文本去重与整理</small><span class="object"></span><i>→</i></a></div></div><div class="tile c3"><div class="tileBody"><a href="#games"><b>游戏大厅</b><small>随时玩一局</small><span class="object"></span><i>→</i></a></div></div></div></div><div class="shortcuts" role="navigation" aria-label="常用入口"><a href="#apps" title="装修与生活计算器"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="13" height="14" rx="3"/><rect x="7" y="27" width="13" height="14" rx="3"/><rect x="27" y="27" width="13" height="14" rx="3"/><rect x="27" y="6" width="13" height="14" rx="3" fill="#ffb459" transform="rotate(12 33 13)"/></svg><span>应用中心</span></a><a href="#ai" title="提示词模板一键生成"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h22q6 0 6 6v12q0 5-6 5h-9L12 42v-7H9q-5 0-5-5V18q0-6 6-6Z"/><path d="M12 22h10M12 28h16"/><path fill="#f6a751" d="M35 3q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10Z"/></svg><span>AI 工作台</span></a><a href="#templates" title="装修记账等实用表格"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h19l9 10v27H10zM29 5v11h9"/><path d="M24 19v14m-6-6 6 6 6-6" stroke="#b95b27" stroke-width="3"/></svg><span>模板下载</span></a><a href="#blog" title="使用心得与开源作品"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffe7bb" d="M24 14q-8-6-19-4v27q11-2 19 4Z"/><path d="M24 14q8-6 19-4v27q-11-2-19 4ZM11 18l7 2m-7 5 7 2m12-7 7-2m-7 9 7-2"/></svg><span>实测笔记</span></a></div>
-<div class="worldHeading"><h2><span class="pin" aria-hidden="true"></span>小小世界</h2><a href="#library">全部 <span class="worldCount">145</span> 项 <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div class="worldHeading gtitle"><h2><span class="pin" aria-hidden="true"></span>成长岛</h2><span>亲子陪伴</span></div>
+<div class="growthLinks"><a href="/kindergarten/"><b>幼儿园游戏屋</b><span>小、中、大班 · 15 个游戏</span></a><a href="/school-ready/"><b>幼小衔接站</b><span>入学前后 · 20 个情境</span></a></div><div class="worldHeading"><h2><span class="pin" aria-hidden="true"></span>小小世界</h2><a href="#library">全部 <span class="worldCount">145</span> 项 <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 <div class="atlas" role="group" aria-label="萌宠、亲子与科普">
 <a class="paw isle" href="#pet-library"><div><h3>萌宠乐园</h3><p>40 项 · 纪念卡与漫画</p></div></a>
 <a class="woodland isle" href="#kid-library"><div><h3>童趣世界</h3><p>55 项 · 绘本与游戏</p></div></a>
@@ -1225,6 +1233,43 @@ for(const section of document.querySelectorAll('main section')){
   indexItem(title,label,external?node.getAttribute('href'):'#'+id,extra,external?null:node)
  }
 }
+indexItem('幼儿园游戏屋','成长岛','/kindergarten/','亲子 手工 3 4 5 6 岁 小班 中班 大班 幼儿 成长');
+indexItem('幼小衔接站','成长岛','/school-ready/','上小学 入学准备 一年级 学前 整理书包');
+indexItem("给小熊穿外套","幼儿园","/kindergarten/#K01","幼儿园 小班 健康 开襟外套、毛绒玩具");
+indexItem("小猫听不懂“那个”","幼儿园","/kindergarten/#K02","幼儿园 小班 语言 绘本、毛巾");
+indexItem("搭车前先问一声","幼儿园","/kindergarten/#K03","幼儿园 小班 社会 两只靠垫、玩偶");
+indexItem("躲在布下的山","幼儿园","/kindergarten/#K04","幼儿园 小班 科学 小毛巾、绘本、软球");
+indexItem("雨点落在哪里","幼儿园","/kindergarten/#K05","幼儿园 小班 艺术 一张大纸、粗蜡笔");
+indexItem("不倒的小托盘","幼儿园","/kindergarten/#K06","幼儿园 中班 健康 轻质托盘、两条卷好的短袜");
+indexItem("给怪兽留口信","幼儿园","/kindergarten/#K07","幼儿园 中班 语言 玩偶、一张纸");
+indexItem("一张纸，两位画家","幼儿园","/kindergarten/#K08","幼儿园 中班 社会 大纸、两支粗画笔");
+indexItem("纸扇带来的风","幼儿园","/kindergarten/#K09","幼儿园 中班 科学 两张纸、一本厚书");
+indexItem("会说话的表情画","幼儿园","/kindergarten/#K10","幼儿园 中班 艺术 纸、粗画笔");
+indexItem("客厅里的慢动作导演","幼儿园","/kindergarten/#K11","幼儿园 大班 健康 空出一小块防滑地面");
+indexItem("没有画面的电影","幼儿园","/kindergarten/#K12","幼儿园 大班 语言 三张纸、粗画笔");
+indexItem("轮到谁当队长","幼儿园","/kindergarten/#K13","幼儿园 大班 社会 三个玩偶、一本绘本");
+indexItem("门缝能过哪辆车","幼儿园","/kindergarten/#K14","幼儿园 大班 科学 两摞薄书、两本大小不同的绘本");
+indexItem("给小镇设计路牌","幼儿园","/kindergarten/#K15","幼儿园 大班 艺术 纸、粗画笔");
+indexItem("把担心装进信封","幼小衔接","/school-ready/#S01","幼小衔接 认识小学 身心 纸、画笔、纸信封");
+indexItem("画一条上学路","幼小衔接","/school-ready/#S02","幼小衔接 认识小学 生活 纸、画笔");
+indexItem("第一次认识同桌","幼小衔接","/school-ready/#S03","幼小衔接 认识小学 社会 无需材料");
+indexItem("我想问小学三件事","幼小衔接","/school-ready/#S04","幼小衔接 认识小学 学习 纸、笔");
+indexItem("校园里我可以找谁","幼小衔接","/school-ready/#S05","幼小衔接 认识小学 社会 纸、笔");
+indexItem("书包里的三个家","幼小衔接","/school-ready/#S06","幼小衔接 自己安排 生活 书包、绘本、笔袋、空水杯");
+indexItem("听完再当小信使","幼小衔接","/school-ready/#S07","幼小衔接 自己安排 学习 绘本、纸、笔袋");
+indexItem("和早晨打个招呼","幼小衔接","/school-ready/#S08","幼小衔接 自己安排 身心 纸、笔");
+indexItem("小小课间怎么过","幼小衔接","/school-ready/#S09","幼小衔接 自己安排 生活 三张纸、笔");
+indexItem("借来的笔怎么还","幼小衔接","/school-ready/#S10","幼小衔接 自己安排 社会 两支粗画笔、纸");
+indexItem("没听清也能接着做","幼小衔接","/school-ready/#S11","幼小衔接 课堂与同伴 学习 纸、笔");
+indexItem("插不上话的时候","幼小衔接","/school-ready/#S12","幼小衔接 课堂与同伴 社会 一个玩偶");
+indexItem("画错了，接下来呢","幼小衔接","/school-ready/#S13","幼小衔接 课堂与同伴 身心 纸、粗画笔");
+indexItem("一张图，两个办法","幼小衔接","/school-ready/#S14","幼小衔接 课堂与同伴 学习 纸、画笔");
+indexItem("下课前的桌面侦探","幼小衔接","/school-ready/#S15","幼小衔接 课堂与同伴 生活 书、笔袋、纸、书包");
+indexItem("放学后的天气预报","幼小衔接","/school-ready/#S16","幼小衔接 入学以后 身心 无需材料");
+indexItem("通知单的回家路线","幼小衔接","/school-ready/#S17","幼小衔接 入学以后 生活 一张废纸、文件夹、书包");
+indexItem("不喜欢的玩笑","幼小衔接","/school-ready/#S18","幼小衔接 入学以后 社会 玩偶或手偶");
+indexItem("一件事，拆成三小步","幼小衔接","/school-ready/#S19","幼小衔接 入学以后 学习 一张纸、笔");
+indexItem("给下周的自己留句话","幼小衔接","/school-ready/#S20","幼小衔接 入学以后 身心 纸、笔或口述");
 indexItem('文本去重与整理','在线工具箱','https://tools.suguobin.com/','在线工具箱 去重复 清理空行 链接 排版 文本处理 字符串 关键词 TXT');
 const query=$('q');
 let pendingHit=null;
